@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotLab — чат-боты для бизнеса в Батуми</title>
+<meta name="description" content="Чат-боты для WhatsApp, Telegram, Instagram и сайта в Батуми. Отвечают клиентам 24/7 на русском, английском и грузинском, принимают записи и заявки.">
+<meta property="og:title" content="BotLab — чат-боты для бизнеса в Батуми">
+<meta property="og:description" content="Чат-боты для WhatsApp, Telegram, Instagram и сайта в Батуми. Отвечают клиентам 24/7 на русском, английском и грузинском, принимают записи и заявки.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#00463c">
+<link rel="alternate" hreflang="ka" href="../index.html"><link rel="alternate" hreflang="ru" href="../ru/index.html"><link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='10' fill='%2300463c'/%3E%3Cpath d='M9 12h16v9H15l-4 4v-4H9z' fill='none' stroke='%23e6f5c8' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "BotLab", "description": "Чат-боты для WhatsApp, Telegram, Instagram и сайта в Батуми. Отвечают клиентам 24/7 на русском, английском и грузинском, принимают записи и заявки.", "areaServed": ["Batumi", "Adjara", "Georgia"], "address": {"@type": "PostalAddress", "addressLocality": "Batumi", "addressCountry": "GE"}}</script>
+<style>
+/* VOICE confident local tech studio: plain, fast, trustworthy
+   IDEA a messenger conversation turning into a ready lead
+   PICTURE a phone chat in the hero ending in a lime "new lead" card
+   COLOUR deep green ground, lime-white support, coral for actions
+   TYPE Inter Tight titles, Inter text, Noto Sans Georgian for KA
+   LAYOUT green hero with chat; lime fact strip; niches; steps; prices band; FAQ; green contact band */
+
+:root{color-scheme:light;--g:#00463c;--g2:#0b5c4f;--lime:#e6f5c8;--coral:#ff6f59;--ink:#10231f;--mute:#4f6b63;--line:#dbe9e3;--soft:#f4faf7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font:17px/1.55 Inter,"Noto Sans Georgian",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2,.logo,.big,.num{font-family:"Inter Tight","Noto Sans Georgian",Inter,sans-serif}
+:lang(ka) h1{font-size:clamp(30px,4.2vw,48px)}
+a{color:var(--g)}
+.w{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.top{background:var(--g);color:#fff}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:16px;padding-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:22px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-size:15px}
+.links a{color:var(--lime);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.langs{display:flex;gap:4px;border:1px solid rgba(230,245,200,.4);border-radius:999px;padding:3px}
+.langs a{padding:5px 10px;border-radius:999px;font-weight:600;font-size:13px}
+.langs a[aria-current]{background:var(--lime);color:var(--g)}
+.pill{background:var(--lime);color:var(--g)!important;font-weight:600;border-radius:999px;padding:10px 18px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:40px;padding-bottom:88px}
+.hero .t{flex:1 1 460px;display:flex;flex-direction:column;gap:22px}
+.lbl{font-size:15px;font-weight:600;color:var(--lime)}
+h1{margin:0;font-size:clamp(34px,4.8vw,56px);line-height:1.06;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.lede{margin:0;font-size:19px;color:#d4ebe4;max-width:580px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.b1,.b2{text-decoration:none;font-weight:600;border-radius:12px;padding:13px 22px;min-height:48px;display:inline-flex;align-items:center}
+.b1{background:var(--coral);color:#fff;border:2px solid var(--coral);transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+.b1:hover{background:var(--lime);border-color:var(--lime);color:var(--g);transform:translateY(-2px)}
+.b2{border:2px solid var(--lime);color:var(--lime);padding:13px 22px;transition:background-color .2s,color .2s,transform .2s}
+.b2:hover{background:var(--lime);color:var(--g);transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.b1,.b2{transition:none}.b1:hover,.b2:hover{transform:none}}
+.ph{flex:1 1 340px;display:flex;justify-content:center}
+.phone{width:100%;max-width:380px;background:var(--soft);border-radius:28px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);overflow:hidden;color:var(--ink)}
+.ch{background:var(--g2);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--lime);color:var(--g);display:grid;place-items:center;font-weight:700;flex:none}
+.ch b{display:block;font-size:16px}.ch span{font-size:13px;color:#cfe8df}
+.cm{padding:16px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.4}
+.u,.bo{padding:9px 13px;max-width:85%}
+.u{align-self:flex-end;background:var(--coral);color:#fff;border-radius:16px 16px 4px 16px}
+.bo{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px 16px 16px 4px}
+.lead{margin-top:6px;background:var(--lime);border-radius:14px;padding:11px 13px;font-size:14px}
+.lead b{display:block;color:var(--g)}
+.cap{padding:0 16px 14px;font-size:12px;color:var(--mute)}
+.strip{background:var(--lime)}
+.strip .w{display:flex;flex-wrap:wrap;gap:20px 48px;padding-top:28px;padding-bottom:28px}
+.strip div div{flex:1 1 220px}
+.big{font-weight:700;font-size:22px;color:var(--g)}
+.strip p{margin:0;font-size:15px;color:#2f4a43}
+section.s{padding-top:80px;padding-bottom:40px}
+h2{margin:0 0 10px;font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.01em}
+.sub{margin:0 0 32px;color:var(--mute);max-width:660px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{border:1.5px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
+.steps div{border-top:3px solid var(--g);padding-top:16px}
+.num{font-weight:700;font-size:32px;color:var(--coral)}
+.steps h3{margin:4px 0 6px;font-size:19px}
+.steps p{margin:0;color:var(--mute);font-size:16px}
+.prices{background:var(--soft);margin-top:48px}
+.prices .w{padding-top:80px;padding-bottom:80px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:stretch}
+.p{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.p.hot{background:var(--g);color:#fff;border-color:var(--g)}
+.ph2{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:21px}
+.badge{background:var(--coral);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.pr{font-family:"Inter Tight",sans-serif;font-size:46px;font-weight:700;line-height:1;color:var(--g);white-space:nowrap}
+.hot .pr{color:var(--lime)}
+.tm{font-size:15px;color:var(--mute)}.hot .tm{color:#cfe8df}
+.p ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:16px}
+.hot ul{border-color:rgba(255,255,255,.2)}
+.p li{padding-left:22px;position:relative}
+.p li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--coral);border-bottom:2px solid var(--coral);transform:rotate(-45deg)}
+.note{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 32px;font-size:16px;color:#2f4a43}
+.faq{max-width:900px}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{font-weight:600;font-size:18px;cursor:pointer;min-height:28px}
+details p{margin:10px 0 0;color:var(--mute)}
+.contact{background:var(--g);color:#fff;margin-top:48px}
+.contact .w{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding-top:72px;padding-bottom:72px}
+.contact .t{flex:1 1 460px}
+.contact p{color:#d4ebe4;font-size:18px;max-width:540px;margin:10px 0 0}
+.cb{flex:0 1 380px;display:flex;flex-direction:column;gap:12px}
+.cb a,.cb div{text-align:center;justify-content:center}
+.wau{cursor:text;user-select:all}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:28px;padding-bottom:40px;font-size:14px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media(max-width:600px){.hero{padding-bottom:56px}section.s{padding-top:56px}.links{gap:6px 14px}}
+
+</style>
+</head>
+<body>
+<div class="top">
+<div class="w"><nav>
+<a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#e6f5c8"/><path d="M9 12h16v9H15l-4 4v-4H9z" fill="none" stroke="#00463c" stroke-width="2.4" stroke-linejoin="round"/></svg>BotLab</a>
+<div class="links">
+<a href="#niches">Для кого</a><a href="#how">Как работаем</a><a href="#prices">Цены</a><a href="#faq">Вопросы</a>
+<div class="langs"><a href="../index.html" lang="ka" hreflang="ka">KA</a><a href="../ru/index.html" lang="ru" hreflang="ru" aria-current="page">RU</a><a href="../en/index.html" lang="en" hreflang="en">EN</a></div>
+<a class="pill" href="#contact">Обсудить бота</a>
+</div>
+</nav></div>
+<header id="top" class="w hero">
+<div class="t">
+<div class="lbl">Батуми · Аджария · вся Грузия</div>
+<h1>Чат-боты для бизнеса в Батуми, которые отвечают клиентам и приносят заявки 24/7</h1>
+<p class="lede">Бот для WhatsApp, Telegram, Instagram и сайта. Отвечает на русском, английском и грузинском, записывает, считает стоимость и передаёт готовую заявку вам. Без новых сотрудников.</p>
+<div class="btns"><a class="b1" href="https://claude.ai/artifact/TiLP3CzhuX8EtQWKprAvkE" target="_blank" rel="noopener">Попробовать демо-бота</a><a class="b2" href="https://wa.me/995557606495" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
+</div>
+<div class="ph"><div class="phone">
+<div class="ch"><div class="av" aria-hidden="true">B</div><div><b>Batumi Day Tours</b><span>бот · отвечает сразу</span></div></div>
+<div class="cm"><div class="u">Есть тур в Мартвили на субботу?</div><div class="bo">Да! Выезд из Батуми в 9:00, каньон и водопады. Сколько вас будет?</div><div class="u">Двое</div><div class="bo">Забронировал 2 места на субботу. Как вас зовут и ваш номер?</div><div class="lead"><b>Новая заявка → менеджеру</b>Мартвили · суббота · 2 человека</div></div>
+<div class="cap">Пример диалога</div>
+</div></div>
+</header>
+</div>
+<div class="strip"><div class="w"><div><div class="big">24/7</div><p>Отвечает ночью, в выходные и пока вы заняты</p></div><div><div class="big">3 языка</div><p>Грузинский, русский и английский</p></div><div><div class="big">От 3 дней</div><p>От первого созвона до работающего бота</p></div><div><div class="big">Заявки вам</div><p>В Telegram, WhatsApp или вашу CRM</p></div></div></div>
+<main>
+<section id="niches" class="w s"><h2>Боты для бизнеса Батуми</h2><p class="sub">Каждый бот собирается под конкретную задачу: ваши услуги, цены, вопросы клиентов и правила.</p><div class="grid"><div class="card"><h3>Салоны красоты</h3><p>Онлайн-запись к мастеру на свободное время, прайс, напоминания о визите.</p></div><div class="card"><h3>Клиники и стоматологии</h3><p>Ответы о ценах и лечении, запись на консультацию, общение с туристами на их языке.</p></div><div class="card"><h3>Туризм и трансферы</h3><p>Каталог туров, даты и цены, бронь мест и трансфера из аэропорта.</p></div><div class="card"><h3>Апартаменты и отели</h3><p>Свободные даты, цены, правила заселения и бронь прямо в чате.</p></div><div class="card"><h3>Недвижимость</h3><p>Подбор квартир по бюджету и району, горячие заявки агенту.</p></div><div class="card"><h3>Рестораны и доставка</h3><p>Меню, бронь столика и приём заказа в мессенджере.</p></div><div class="card"><h3>Ремонт и стройка</h3><p>Примерная смета по площади и виду работ, заявка на замер.</p></div><div class="card"><h3>Магазины</h3><p>Каталог, наличие, оформление заказа и статус доставки.</p></div></div></section>
+<section id="how" class="w s"><h2 style="margin-bottom:32px">Как мы работаем</h2><div class="steps"><div><div class="num">1</div><h3>Созвон на 15 минут</h3><p>Разбираем, какие вопросы задают клиенты и где теряются заявки.</p></div><div><div class="num">2</div><h3>Собираем бота</h3><p>Загружаем ваши услуги, цены и ответы, настраиваем сценарии.</p></div><div><div class="num">3</div><h3>Тест и запуск</h3><p>Вы проверяете бота сами, мы правим, и он выходит к клиентам.</p></div><div><div class="num">4</div><h3>Поддержка</h3><p>Меняем цены и услуги по вашей просьбе, следим, чтобы всё работало.</p></div></div></section>
+<section id="prices" class="prices"><div class="w"><h2>Цены</h2><p class="sub">Фиксированная стоимость запуска и поддержка по подписке.</p><div class="pk"><div class="p"><div class="ph2"><span>Старт</span></div><div class="pr">450 ₾</div><div class="tm">Запуск за 3 дня</div><ul><li>Меню с кнопками</li><li>Ответы на частые вопросы</li><li>Сбор заявок: имя, телефон, запрос</li><li>Заявки вам в Telegram или WhatsApp</li><li>1 мессенджер</li></ul></div><div class="p hot"><div class="ph2"><span>Бизнес</span><span class="badge">Популярный</span></div><div class="pr">900 ₾</div><div class="tm">Запуск за 5–7 дней</div><ul><li>Всё из пакета «Старт»</li><li>Запись, бронь или расчёт стоимости</li><li>Напоминания клиентам</li><li>Связь с Google Таблицей или CRM</li><li>До 2 мессенджеров</li></ul></div><div class="p"><div class="ph2"><span>AI-ассистент</span></div><div class="pr">1 800 ₾</div><div class="tm">Запуск за 7–10 дней</div><ul><li>Всё из пакета «Бизнес»</li><li>Понимает обычные сообщения, не только кнопки</li><li>Грузинский, русский, английский</li><li>Обучен на ваших документах и прайсе</li><li>Сложные вопросы передаёт человеку</li></ul></div></div>
+<div class="note"><div><b>Поддержка: 100 ₾ в месяц.</b> Сервер, правки цен и услуг, мелкие доработки.</div><div>Для AI-ассистента оплата AI-сервиса отдельно, по факту.</div></div></div></section>
+<section id="faq" class="w s faq"><h2 style="margin-bottom:24px">Частые вопросы</h2><details><summary>Нужен ли мне сайт, чтобы был бот?</summary><p>Нет. Бот работает прямо в WhatsApp, Telegram или Instagram, где вам уже пишут клиенты. На сайт его можно добавить отдельно.</p></details><details><summary>Что если бот не знает ответа?</summary><p>Он вежливо передаёт вопрос вам или администратору вместе с контактом клиента. Ни одно обращение не теряется.</p></details><details><summary>Можно ли менять цены и услуги?</summary><p>Да. В рамках поддержки обновляем всё по вашему сообщению, обычно в течение дня.</p></details><details><summary>Как быстро бот начнёт работать?</summary><p>Простой бот запускается за 3 дня, бот с записью или AI-ассистент за 5–10 дней после созвона.</p></details><details><summary>Как оплачивать?</summary><p>50% до начала работы и 50% после запуска. Поддержка оплачивается раз в месяц.</p></details></section>
+<section id="contact" class="contact"><div class="w">
+<div class="t"><h2>Обсудим бота для вашего бизнеса</h2><p>Напишите, чем вы занимаетесь, и я пришлю пример бота под вашу нишу. Первым трём клиентам скидка 40% за отзыв.</p></div>
+<div class="cb"><a class="b1" href="https://wa.me/995557606495" target="_blank" rel="noopener">WhatsApp: +995 557 60 64 95</a><a class="b2" href="https://t.me/zemskovandrei" target="_blank" rel="noopener">Telegram: @zemskovandrei</a></div>
+</div></section>
+</main>
+<footer><div class="w"><div>BotLab · чат-боты для бизнеса в Батуми</div><div>Батуми · Тбилиси</div></div></footer>
+</body>
+</html>
