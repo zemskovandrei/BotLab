@@ -18,15 +18,13 @@
 2. Запустите `python3 build.py` — страницы в папке `site/` пересоберутся.
 3. Сохраните изменения в GitHub. Cloudflare обновит сайт сам.
 
-## Публикация на Cloudflare Pages через GitHub
+## Публикация на Cloudflare через GitHub
 
-1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
-2. Выберите этот репозиторий.
-3. Настройки сборки:
-   - Framework preset: **None**
-   - Build command: оставить пустым
-   - Build output directory: `site`
-4. **Save and Deploy**. После каждого изменения в ветке `main` сайт обновляется автоматически.
+1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create application** → **From Git repository**.
+2. Подключите GitHub и выберите этот репозиторий.
+3. Настройки: Project name **botlab-batumi**, Build command — пусто, Deploy command — оставить `npx wrangler deploy`.
+   Папку сайта (`site/`) Cloudflare берёт из файла `wrangler.jsonc`.
+4. **Deploy**. После каждого изменения в ветке `main` сайт обновляется автоматически.
 
 Свой домен (.ge): проект в Cloudflare → **Custom domains** → **Set up a custom domain**.
 
