@@ -1,4 +1,4 @@
-# BotLab — чат-боты для бизнеса в Батуми
+# Botumi — чат-боты для бизнеса в Батуми
 
 Сайт студии чат-ботов на трёх языках: грузинский (главная), русский, английский.
 
@@ -10,7 +10,7 @@
 | `site/ru/index.html` | Русская версия |
 | `site/en/index.html` | Английская версия |
 | `build.py` | Генератор: все тексты, цены и контакты сайта лежат здесь |
-| `site/demo/index.html` | Демо-бот для салона красоты: https://botlab.arrive.com.ge/demo/ |
+| `site/demo/index.html` | Демо-бот для салона красоты: https://botumi.arrive.com.ge/demo/ |
 
 ## Как поменять текст, цены или контакты
 
@@ -33,4 +33,4 @@
 - Telegram: [@zemskovandrei](https://t.me/zemskovandrei)
 - WhatsApp: [+995 557 60 64 95](https://wa.me/995557606495)
 
-Сайт: https://botlab.arrive.com.ge (запасной адрес: https://botlab.zemskovandrei205.workers.dev)
+Сайт: https://botumi.arrive.com.ge (старые адреса тоже работают: botlab.arrive.com.ge, botlab.zemskovandrei205.workers.dev)

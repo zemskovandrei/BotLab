@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Генерирует сайт BotLab на трёх языках: site/index.html (ka, основной), site/ru/, site/en/."""
+"""Генерирует сайт Botumi на трёх языках: site/index.html (ka, основной), site/ru/, site/en/."""
 import html, os, json
 
 DEMO = "/demo/"
@@ -11,7 +11,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 T = {
 "ru": dict(
  path="ru/index.html", lang="ru", name="RU",
- title="BotLab — чат-боты для бизнеса в Батуми",
+ title="Botumi — чат-боты для бизнеса в Батуми",
  desc="Чат-боты для WhatsApp, Telegram, Instagram и сайта в Батуми. Отвечают клиентам 24/7 на русском, английском и грузинском, принимают записи и заявки.",
  nav=["Для кого","Как работаем","Цены","Вопросы","Обсудить бота"],
  label="Батуми · Аджария · вся Грузия",
@@ -50,12 +50,12 @@ T = {
  contact_h="Обсудим бота для вашего бизнеса",
  contact_p="Напишите, чем вы занимаетесь, и я пришлю пример бота под вашу нишу. Первым трём клиентам скидка 40% за отзыв.",
  wa="WhatsApp", tg="Telegram", num="[ВАШ НОМЕР]", nick="[ВАШ НИК]",
- foot=("BotLab · чат-боты для бизнеса в Батуми","Батуми · Тбилиси"),
+ foot=("Botumi · чат-боты для бизнеса в Батуми","Батуми · Тбилиси"),
  chat=dict(biz="Batumi Day Tours", st="бот · отвечает сразу", m=["Есть тур в Мартвили на субботу?","Да! Выезд из Батуми в 9:00, каньон и водопады. Сколько вас будет?","Двое","Забронировал 2 места на субботу. Как вас зовут и ваш номер?"], c1="Новая заявка → менеджеру", c2="Мартвили · суббота · 2 человека", cap="Пример диалога"),
 ),
 "en": dict(
  path="en/index.html", lang="en", name="EN",
- title="BotLab — chatbots for businesses in Batumi",
+ title="Botumi — chatbots for businesses in Batumi",
  desc="Chatbots for WhatsApp, Telegram, Instagram and websites in Batumi. They answer customers 24/7 in Georgian, English and Russian and take bookings and leads.",
  nav=["Who it's for","How we work","Prices","FAQ","Discuss a bot"],
  label="Batumi · Adjara · all of Georgia",
@@ -94,12 +94,12 @@ T = {
  contact_h="Let's discuss a bot for your business",
  contact_p="Tell me what your business does and I'll send you an example bot for your field. The first three clients get 40% off in exchange for a review.",
  wa="WhatsApp", tg="Telegram", num="[YOUR NUMBER]", nick="[YOUR USERNAME]",
- foot=("BotLab · chatbots for businesses in Batumi","Batumi · Tbilisi"),
+ foot=("Botumi · chatbots for businesses in Batumi","Batumi · Tbilisi"),
  chat=dict(biz="Batumi Day Tours", st="bot · replies instantly", m=["Do you have a Martvili tour on Saturday?","Yes! We leave Batumi at 9:00 for the canyon and waterfalls. How many of you?","Two","I've booked 2 seats for Saturday. What's your name and number?"], c1="New lead → manager", c2="Martvili · Saturday · 2 people", cap="Sample conversation"),
 ),
 "ka": dict(
  path="index.html", lang="ka", name="KA",
- title="BotLab — ჩატბოტები ბიზნესისთვის ბათუმში",
+ title="Botumi — ჩატბოტები ბიზნესისთვის ბათუმში",
  desc="ჩატბოტები WhatsApp-ის, Telegram-ის, Instagram-ისა და საიტისთვის ბათუმში. პასუხობენ მომხმარებლებს 24/7 ქართულად, ინგლისურად და რუსულად, იღებენ ჯავშნებსა და განაცხადებს.",
  nav=["ვისთვის","როგორ ვმუშაობთ","ფასები","კითხვები","ბოტის განხილვა"],
  label="ბათუმი · აჭარა · მთელი საქართველო",
@@ -138,7 +138,7 @@ T = {
  contact_h="განვიხილოთ ბოტი თქვენი ბიზნესისთვის",
  contact_p="მოგვწერეთ, რით საქმიანობთ, და გამოგიგზავნით ბოტის მაგალითს თქვენი სფეროსთვის. პირველ სამ კლიენტს 40%-იანი ფასდაკლება შეფასების სანაცვლოდ.",
  wa="WhatsApp", tg="Telegram", num="[თქვენი ნომერი]", nick="[თქვენი ნიკი]",
- foot=("BotLab · ჩატბოტები ბიზნესისთვის ბათუმში","ბათუმი · თბილისი"),
+ foot=("Botumi · ჩატბოტები ბიზნესისთვის ბათუმში","ბათუმი · თბილისი"),
  chat=dict(biz="Batumi Day Tours", st="ბოტი · პასუხობს მაშინვე", m=["შაბათს მარტვილის ტური გაქვთ?","დიახ! გასვლა ბათუმიდან 9:00-ზე, კანიონი და ჩანჩქერები. რამდენი ხართ?","ორნი","შაბათისთვის 2 ადგილი დავჯავშნე. რა გქვიათ და რა არის თქვენი ნომერი?"], c1="ახალი განაცხადი → მენეჯერს", c2="მარტვილი · შაბათი · 2 ადამიანი", cap="დიალოგის მაგალითი"),
 ),
 }
@@ -269,7 +269,7 @@ def page(k):
         cbtns = f'<a class="b1" href="{tgl}" target="_blank" rel="noopener">Telegram: @{e(TG)}</a>'
         if WA_USER:
             cbtns += f'<div class="b2 wau">WhatsApp: {e(WA_USER)}</div>' 
-    ld = json.dumps({"@context": "https://schema.org", "@type": "ProfessionalService", "name": "BotLab",
+    ld = json.dumps({"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Botumi",
                      "description": d["desc"], "areaServed": ["Batumi", "Adjara", "Georgia"],
                      "address": {"@type": "PostalAddress", "addressLocality": "Batumi", "addressCountry": "GE"}},
                     ensure_ascii=False)
@@ -303,7 +303,7 @@ def page(k):
 <body>
 <div class="top">
 <div class="w"><nav>
-<a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#e6f5c8"/><path d="M9 12h16v9H15l-4 4v-4H9z" fill="none" stroke="#00463c" stroke-width="2.4" stroke-linejoin="round"/></svg>BotLab</a>
+<a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#e6f5c8"/><path d="M9 12h16v9H15l-4 4v-4H9z" fill="none" stroke="#00463c" stroke-width="2.4" stroke-linejoin="round"/></svg>Botumi</a>
 <div class="links">
 <a href="#niches">{e(n[0])}</a><a href="#how">{e(n[1])}</a><a href="#prices">{e(n[2])}</a><a href="#faq">{e(n[3])}</a>
 <div class="langs">{langs}</div>

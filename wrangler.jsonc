@@ -4,6 +4,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "routes": [
+    { "pattern": "botumi.arrive.com.ge", "custom_domain": true },
     { "pattern": "botlab.arrive.com.ge", "custom_domain": true }
   ],
   "assets": {

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://botlab.arrive.com.ge/sitemap.xml
+Sitemap: https://botumi.arrive.com.ge/sitemap.xml
