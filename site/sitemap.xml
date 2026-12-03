@@ -15,4 +15,5 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://botlab.arrive.com.ge/ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://botlab.arrive.com.ge/en/"/>
   </url>
+  <url><loc>https://botlab.arrive.com.ge/demo/</loc></url>
 </urlset>

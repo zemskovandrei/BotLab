@@ -315,7 +315,7 @@ def page(k):
 <div class="lbl">{e(d['label'])}</div>
 <h1>{e(d['h1'])}</h1>
 <p class="lede">{e(d['lede'])}</p>
-<div class="btns"><a class="b1" href="{DEMO}" target="_blank" rel="noopener">{e(d['demo'])}</a>{hero2}</div>
+<div class="btns"><a class="b1" href="{up}demo/">{e(d['demo'])}</a>{hero2}</div>
 </div>
 <div class="ph"><div class="phone">
 <div class="ch"><div class="av" aria-hidden="true">B</div><div><b>{e(c['biz'])}</b><span>{e(c['st'])}</span></div></div>
