@@ -2,7 +2,7 @@
 """Генерирует сайт BotLab на трёх языках: site/index.html (ka, основной), site/ru/, site/en/."""
 import html, os, json
 
-DEMO = "https://claude.ai/artifact/TiLP3CzhuX8EtQWKprAvkE"
+DEMO = "/demo/"
 TG = "zemskovandrei"   # ник Telegram без @
 WA = "995557606495"   # номер WhatsApp цифрами; пусто = без ссылки на WhatsApp
 WA_USER = "zemskovandrei205"   # имя пользователя WhatsApp, показывается без @
