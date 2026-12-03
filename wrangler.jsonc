@@ -1,6 +1,6 @@
 // Настройки Cloudflare: сайт лежит в папке site/ и раздаётся как статический.
 {
-  "name": "botlab-batumi",
+  "name": "botlab",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./site"

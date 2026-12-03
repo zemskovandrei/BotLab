@@ -22,7 +22,7 @@
 
 1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create application** → **From Git repository**.
 2. Подключите GitHub и выберите этот репозиторий.
-3. Настройки: Project name **botlab-batumi**, Build command — пусто, Deploy command — оставить `npx wrangler deploy`.
+3. Настройки: Project name **botlab**, Build command — пусто, Deploy command — оставить `npx wrangler deploy`.
    Папку сайта (`site/`) Cloudflare берёт из файла `wrangler.jsonc`.
 4. **Deploy**. После каждого изменения в ветке `main` сайт обновляется автоматически.
 
@@ -32,3 +32,5 @@
 
 - Telegram: [@zemskovandrei](https://t.me/zemskovandrei)
 - WhatsApp: [+995 557 60 64 95](https://wa.me/995557606495)
+
+Сайт: https://botlab.zemskovandrei205.workers.dev
