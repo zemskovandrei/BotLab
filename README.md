@@ -33,4 +33,4 @@
 - Telegram: [@zemskovandrei](https://t.me/zemskovandrei)
 - WhatsApp: [+995 557 60 64 95](https://wa.me/995557606495)
 
-Сайт: https://botlab.zemskovandrei205.workers.dev
+Сайт: https://botlab.arrive.com.ge (запасной адрес: https://botlab.zemskovandrei205.workers.dev)
