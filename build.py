@@ -6,6 +6,7 @@ DEMO = "/demo/"
 TG = "zemskovandrei"   # ник Telegram без @
 WA = "995557606495"   # номер WhatsApp цифрами; пусто = без ссылки на WhatsApp
 WA_USER = "zemskovandrei205"   # имя пользователя WhatsApp, показывается без @
+SITE = "https://botumi.arrive.com.ge/"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 
 T = {
@@ -241,9 +242,10 @@ def page(k):
     d = T[k]
     depth = d["path"].count("/")
     up = "../" * depth
-    href = {o: up + T[o]["path"] for o in ORDER}
+    href = {o: (up + T[o]["path"].replace("index.html", "")) or "./" for o in ORDER}
+    absu = {o: SITE + T[o]["path"].replace("index.html", "") for o in ORDER}
     langs = "".join(f'<a href="{href[o]}" lang="{T[o]["lang"]}" hreflang="{T[o]["lang"]}"' + (' aria-current="page"' if o == k else '') + f'>{T[o]["name"]}</a>' for o in ORDER)
-    alt = "".join(f'<link rel="alternate" hreflang="{T[o]["lang"]}" href="{href[o]}">' for o in ORDER)
+    alt = "".join(f'<link rel="alternate" hreflang="{T[o]["lang"]}" href="{absu[o]}">' for o in ORDER) + f'<link rel="canonical" href="{absu[k]}">'
     c = d["chat"]
     msgs = "".join(f'<div class="{"u" if i % 2 == 0 else "bo"}">{e(m)}</div>' for i, m in enumerate(c["m"]))
     strip = "".join(f'<div><div class="big">{e(a)}</div><p>{e(b)}</p></div>' for a, b in d["strip"])
