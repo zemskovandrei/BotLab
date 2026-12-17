@@ -213,11 +213,11 @@ STEP_ICONS = [_I('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2
  _I('<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>')]
 ROCKET = STEP_ICONS[3]
 
-# AI-картинки (Higgsfield), можно заменить на свои файлы в site/img/
-IMG_R1 = "https://d8j0ntlcm91z4.cloudfront.net/user_3NBMPEaepTWDbKH4MMpIXl6kP6r/hf_20261217_191919_03c6653e-5577-4636-b017-9bdf687f9bd1.1fdfe8c9b89ea186231d8b25a5bb75b242c9ccdc78e6b01f5a4742ee40c1271e.png"
-IMG_R2 = "https://d8j0ntlcm91z4.cloudfront.net/user_3NBMPEaepTWDbKH4MMpIXl6kP6r/hf_20261217_191842_addedc60-83d7-4c69-88d4-e976c72adfaf.png"
-IMG_R3 = "https://d8j0ntlcm91z4.cloudfront.net/user_3NBMPEaepTWDbKH4MMpIXl6kP6r/hf_20261217_192200_96126a15-b6e6-4353-8ee1-f0725c68c252.8f8385c22a239989f9e8c196710a7182763985a4d4064e2c76158ee2cc0d16b3.png"
-IMG_R4 = "https://d8j0ntlcm91z4.cloudfront.net/user_3NBMPEaepTWDbKH4MMpIXl6kP6r/hf_20261217_192658_d1234525-aba7-4397-8ab6-73234754e3f2.png"
+# AI-картинки (Higgsfield), лежат в site/img/
+IMG_R1 = "img/robot-hand.webp"
+IMG_R2 = "img/robot-wave.webp"
+IMG_R3 = "img/robot-hands.webp"
+IMG_R4 = "img/robot-wheels.webp"
 
 CSS = """
 :root{color-scheme:light;--ink:#12162a;--mute:#566079;--line:#e4e8f2;--pale:#f5f8ff;--a:#3d5afe;--a2:#22c3f3;--hot:#ff6f59;
@@ -257,8 +257,13 @@ h1 em,h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:tex
 .feats{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px;font-size:18px;color:#2b3247}
 .feats span+span::before{content:"✦";color:var(--a2);margin-right:18px;font-size:14px}
 .stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
-.hand{width:100%;max-width:620px;height:auto;mix-blend-mode:multiply;margin-right:-60px;animation:float 6s ease-in-out infinite}
-.stage .scr{position:absolute;left:-50px;top:10%;width:280px;min-height:0;padding:18px 16px;border-radius:24px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border:1px solid #dfe5ff;box-shadow:0 30px 60px -30px rgba(18,22,42,.45)}
+.handw{mix-blend-mode:multiply;position:relative;width:min(640px,100%);container-type:inline-size;margin-right:-50px;animation:float 6s ease-in-out infinite}
+.hand{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.stage .scr{position:absolute;left:36.6%;top:14.6%;width:27%;height:63%;min-height:0;padding:3cqw 1.6cqw 2cqw;border-radius:3.4cqw;background:linear-gradient(180deg,#fbfcff,#eef2ff);display:flex;flex-direction:column;justify-content:flex-end;gap:.8cqw;overflow:hidden;font-size:1.9cqw}
+.stage .scr .u,.stage .scr .bo{font-size:1.9cqw;padding:1.2cqw 1.5cqw;border-radius:2cqw;line-height:1.3}
+.stage .scr .who{font-size:1.45cqw;margin:0}
+.stage .scr .lead{font-size:1.75cqw;padding:1.3cqw 1.5cqw;border-radius:2cqw;margin-top:.6cqw}
+.stage .scr .typing{padding:1.1cqw 1.4cqw}
 .stage .scr::before{display:none}
 .chans{position:relative;z-index:4;display:flex;gap:8px;justify-content:center;align-self:flex-end;margin-right:-60px}
 
@@ -314,9 +319,29 @@ h2{margin:0 0 14px;font-size:clamp(32px,4vw,56px);line-height:1.08;font-weight:6
 .st p{margin:0;color:var(--mute);font-size:16px}
 .st:last-child .ic{position:relative}
 .st:last-child .ic::after{content:"✓";position:absolute;top:-6px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--hot);color:#fff;font-size:14px;display:grid;place-items:center}
-.pkw{display:grid;grid-template-columns:1fr 260px;gap:20px;align-items:end}
-.pimg{width:100%;height:auto;mix-blend-mode:multiply;margin-bottom:-40px}
-.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;align-items:stretch}
+.pkw{display:grid;grid-template-columns:1fr 230px;gap:20px;align-items:end}
+.live{position:relative;transform-origin:50% 95%;mix-blend-mode:multiply}
+.live img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.live i,.live b{position:absolute;display:block;pointer-events:none}
+.wave{margin-bottom:-40px;animation:sway 5s ease-in-out infinite}
+.lid{width:11.5%;height:13%;border-radius:50%;background:#0b1633;transform:scaleY(0);transform-origin:50% 0;animation:blink2 4.6s infinite}
+.lid.l{left:34%;top:25.5%}.lid.r{left:52%;top:27.8%}
+.glow{border-radius:50%;background:radial-gradient(circle,rgba(94,231,255,.95),rgba(94,231,255,0) 70%);mix-blend-mode:screen;animation:pulse2 2.4s ease-in-out infinite}
+.g1{left:40%;top:54%;width:10%;height:10%}
+.g2{left:66%;top:52%;width:16%;height:16%;animation-delay:.8s}
+.cimg{animation:float 6s ease-in-out infinite;mix-blend-mode:normal;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(27,58,107,.45)}.cimg img{mix-blend-mode:normal;animation:roll 6s ease-in-out infinite}
+.wave img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent),linear-gradient(180deg,transparent,#000 9%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent),linear-gradient(180deg,transparent,#000 9%);mask-composite:intersect}
+.g3{left:32.5%;top:53.5%;width:9%;height:9%}
+.orbit{left:49%;top:36%;width:44%;height:18%;border:2px solid rgba(94,231,255,.7);border-radius:50%;transform:rotate(-14deg);animation:orb 3s linear infinite}
+.bub{width:7%;height:4.5%;border-radius:10px 10px 10px 3px;background:linear-gradient(95deg,#4a5cff,#22c3f3);opacity:0;animation:bub 4.5s ease-in infinite}
+.b1{left:84%;top:40%}.b2{left:88%;top:52%;animation-delay:1.5s;background:#fff;border:1px solid #cfe0ff}.b3{left:80%;top:62%;animation-delay:3s}
+@keyframes sway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-8px)}}
+@keyframes roll{0%,100%{transform:scale(1.08) translateX(-10px)}50%{transform:scale(1.08) translateX(10px)}}
+@keyframes blink2{0%,90%,100%{transform:scaleY(0)}94%{transform:scaleY(1)}}
+@keyframes pulse2{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes orb{from{transform:rotate(-14deg) scale(1)}50%{transform:rotate(-8deg) scale(1.06)}to{transform:rotate(-14deg) scale(1)}}
+@keyframes bub{0%{opacity:0;transform:translateY(10px) scale(.6)}15%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-40px)}}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
 .p{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s}
 .p:hover{transform:translateY(-5px);box-shadow:0 28px 60px -30px rgba(61,90,254,.45)}
 .p.hot{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box}
@@ -330,7 +355,7 @@ h2{margin:0 0 14px;font-size:clamp(32px,4vw,56px);line-height:1.08;font-weight:6
 .p .btn{margin-top:auto}
 .note{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 32px;font-size:16px;color:#2b3247}
 .faqw{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
-.faqimg{width:100%;max-width:340px;height:auto;border-radius:28px;margin-top:40px;display:block}
+.faqimg{position:relative;width:100%;max-width:340px;border-radius:28px;margin-top:40px;overflow:hidden;animation:float 7s ease-in-out infinite}.faqimg img{display:block;width:100%;height:auto}.faqimg::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-100%);animation:shine 5s ease-in-out infinite}@keyframes shine{60%,100%{transform:translateX(100%)}}
 details{background:#fafbff;border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:14px;transition:border-color .2s}
 details[open]{border-color:#c9d2ff}
 summary{font-weight:600;font-size:19px;cursor:pointer;list-style:none;display:flex;gap:14px;align-items:baseline}
@@ -339,7 +364,7 @@ summary::before{content:"▶";font-size:13px;transition:transform .2s;color:var(
 details[open] summary{color:var(--a)}details[open] summary::before{transform:rotate(90deg);color:var(--a)}
 details p{margin:12px 0 0 27px;color:#2b3247}
 .cform{display:grid;grid-template-columns:1fr .8fr 1.1fr;gap:32px;align-items:center}
-.cimg{width:100%;height:auto;mix-blend-mode:multiply;animation:float 6s ease-in-out infinite}
+
 .cform .t p{font-size:18px;color:#2b3247;max-width:480px}
 .bul{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:28px}
 .bul span{background:var(--pale);border:1px solid var(--line);border-radius:999px;padding:14px 22px;font-weight:500}
@@ -367,8 +392,8 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes gone{to{opacity:0;height:0;padding:0;margin:-3px 0}}
 @keyframes dot{50%{transform:translateY(-3px);opacity:.4}}
-@media(max-width:1060px){.pkw{grid-template-columns:1fr}.pimg,.cimg{display:none}.cform{grid-template-columns:1fr 1fr}.links>a{display:none}.hero{grid-template-columns:1fr}}
-@media(max-width:760px){.acts .btn2{display:none}.hd .btn{padding:0 18px}.hand{display:none}.stage .scr{position:static;width:100%;max-width:360px}.chans{align-self:center;margin-right:0}.chans{margin-left:0;width:auto}
+@media(max-width:1060px){.pkw{grid-template-columns:1fr}.pk{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.wave{max-width:260px;justify-self:center}.cform .cimg{display:none}.cform{grid-template-columns:1fr 1fr}.links>a{display:none}.hero{grid-template-columns:1fr}}
+@media(max-width:760px){.acts .btn2{display:none}.hd .btn{padding:0 18px}.handw{margin-right:0}.chans{align-self:center;margin-right:0}.chans{margin-left:0;width:auto}
 .faqw,.cform{grid-template-columns:1fr}.faqimg{display:none}form{padding:30px 22px}section.s,.pale .w{padding-top:64px}.pale .w{padding-bottom:64px}.fab small{display:none}.fab span{padding:10px;font-size:0;gap:0}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.scr>div,.scr>p{opacity:1}.scr .typing{display:none}.js .rv{opacity:1;transform:none}}
 """
@@ -453,20 +478,19 @@ def page(k):
 <div class="feats">{feats}</div>
 </div>
 <div class="stage">
-<img class="hand" src="{IMG_R1}" alt="" width="1100" height="1100" fetchpriority="high">
-<div class="scr">{msgs}</div>
+<div class="handw"><img class="hand" src="{up}{IMG_R1}" alt="" width="720" height="720" fetchpriority="high"><div class="scr">{msgs}</div></div>
 <div class="chans">{chans}</div>
 </div>
 </header>
 <section id="niches" class="w s"><h2>{e(d['niches_h'])}</h2><p class="sub">{e(d['niches_p'])}</p><div class="grid">{niches}</div></section>
 <section id="work" class="w s"><h2 style="margin-bottom:36px">{e(wh)}</h2><div class="work">{work}</div></section>
 <section id="how" class="w s"><h2 class="ctr" style="margin-bottom:44px">{e(u['how_h'][0])} <em>{e(u['how_h'][1])}</em></h2><div class="steps">{steps}</div></section>
-<section id="prices" class="pale" style="margin-top:96px"><div class="w"><h2 class="ctr">{e(u['prices_h'][0])} <em>{e(u['prices_h'][1])}</em></h2><p class="sub ctr">{e(d['prices_p'])}</p><div class="pkw"><div class="pk">{packs}</div><img class="pimg" src="{IMG_R2}" alt="" width="800" height="800" loading="lazy"></div>
+<section id="prices" class="pale" style="margin-top:96px"><div class="w"><h2 class="ctr">{e(u['prices_h'][0])} <em>{e(u['prices_h'][1])}</em></h2><p class="sub ctr">{e(d['prices_p'])}</p><div class="pkw"><div class="pk">{packs}</div><div class="live wave"><img src="{up}{IMG_R2}" alt="" width="560" height="560" loading="lazy"><i class="lid l"></i><i class="lid r"></i><i class="glow g1"></i><i class="glow g2"></i></div></div>
 <div class="note"><div><b>{e(d['support'][0])}</b> {e(d['support'][1])}</div><div>{e(d['ainote'])}</div></div></div></section>
-<section id="faq" class="w s"><div class="faqw"><div><h2>{e(u['faq_h'][0])}<br>{e(u['faq_h'][1])}</h2><img class="faqimg" src="{IMG_R3}" alt="" width="800" height="800" loading="lazy"></div><div>{faq}</div></div></section>
+<section id="faq" class="w s"><div class="faqw"><div><h2>{e(u['faq_h'][0])}<br>{e(u['faq_h'][1])}</h2><div class="faqimg"><img src="{up}{IMG_R3}" alt="" width="520" height="520" loading="lazy"></div></div><div>{faq}</div></div></section>
 <section id="contact" class="w s"><div class="cform">
 <div class="t"><h2><em>{e(u['form_h'][0])}</em><br>{e(u['form_h'][1])}</h2><p>{e(u['form_p'])}</p><div class="bul">{bul}</div></div>
-<img class="cimg" src="{IMG_R4}" alt="" width="900" height="900" loading="lazy">
+<div class="live cimg"><img src="{up}{IMG_R4}" alt="" width="600" height="600" loading="lazy"><i class="glow g3"></i><i class="orbit"></i><b class="bub b1"></b><b class="bub b2"></b><b class="bub b3"></b></div>
 <form id="cf"><label for="fn">{e(u['f_name'])} *</label><input id="fn" name="n" required placeholder="{e(u['f_name_ph'])}" autocomplete="name">
 <label for="fb">{e(u['f_biz'])} *</label><input id="fb" name="b" required placeholder="{e(u['f_biz_ph'])}">
 <label for="fm">{e(u['f_msg'])}</label><textarea id="fm" name="m" placeholder="{e(u['f_msg_ph'])}"></textarea>
