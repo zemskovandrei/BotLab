@@ -2,6 +2,7 @@
 """Генерирует сайт Botumi на трёх языках: site/index.html (ka, основной), site/ru/, site/en/."""
 import html, os, json
 from brief import brief_page
+from demo import make_demo
 
 DEMO = "/demo/"
 TG = "zemskovandrei"   # ник Telegram без @
@@ -299,7 +300,7 @@ h2{margin:0 0 14px;font-size:clamp(32px,4vw,56px);line-height:1.08;font-weight:6
 .card:hover{transform:translateY(-5px);border-color:#c9d2ff;box-shadow:0 24px 50px -28px rgba(61,90,254,.45)}
 .ic{width:64px;height:64px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--a);display:grid;place-items:center;margin-bottom:22px;transition:background .25s,color .25s}
 .card:hover .ic{background:var(--grad);color:#fff;border-color:transparent}
-.card h3{margin:0 0 8px;font-size:21px;font-weight:700}
+.card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}.card h3{margin:0 0 8px;font-size:21px;font-weight:700}.try{margin-top:auto;padding-top:14px;font-size:14px;font-weight:700;color:var(--a);text-transform:uppercase;letter-spacing:.03em}
 .card p{margin:0;color:var(--mute);font-size:16px}
 .work{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
 .wk{position:relative;overflow:hidden;border-radius:var(--r);padding:36px;min-height:250px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);background:#fafbff;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
@@ -471,8 +472,9 @@ def page(k):
         t += 0.9
     msgs += f'<div class="lead" style="--d:{t+0.3:.1f}s"><b>{e(c["c1"])}</b>{e(c["c2"])}</div>'
     wh, wl, _ = WORK[k]
-    niches = "".join(f'<div class="card rv"><div class="ic">{ICONS[i % len(ICONS)]}</div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(d["niches"]))
-    work = "".join(f'<a class="wk rv{" dark" if i == 0 else ""}" href="{up}{l}"><h3>{e(a)}</h3><p>{e(b)}</p><span class="go">{e(g)}</span></a>' for i, (a, b, g, l) in enumerate(wl))
+    NK = ["salon", "dent", "tour", "apt", "estate", "food", "repair", "shop"]
+    niches = "".join(f'<a class="card rv" href="{up}demo/?n={NK[i]}&l={k}"><div class="ic">{ICONS[i % len(ICONS)]}</div><h3>{e(a)}</h3><p>{e(b)}</p><span class="try">{e(WORK[k][1][0][2])} →</span></a>' for i, (a, b) in enumerate(d["niches"]))
+    work = "".join(f'<a class="wk rv{" dark" if i == 0 else ""}" href="{up}{l}{'?l='+k if l=='demo/' else ''}"><h3>{e(a)}</h3><p>{e(b)}</p><span class="go">{e(g)}</span></a>' for i, (a, b, g, l) in enumerate(wl))
     steps = "".join(f'<div class="st rv"><div class="top2"><div class="ic">{STEP_ICONS[i]}</div>' + ('<span class="ar" aria-hidden="true">→</span>' if i < 3 else '') + f'</div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(d["steps"]))
     from urllib.parse import quote
     packs = ""
@@ -520,7 +522,7 @@ def page(k):
 <div class="hd"><div class="w"><nav>
 <a class="logo" href="#top"><svg class="rb" viewBox="160 70 400 400" aria-hidden="true">{ROBOT}</svg>Botumi</a>
 <div class="links"><a href="#niches">{e(n[0])}</a><a href="#how">{e(n[1])}</a><a href="#prices">{e(n[2])}</a><a href="#faq">{e(n[3])}</a><div class="langs">{langs}</div></div>
-<div class="acts"><button class="tg" type="button" aria-label="Theme" onclick="var d=document.documentElement,k=d.classList.toggle('dark');try{{localStorage.setItem('theme',k?'dark':'light')}}catch(e){{}}"><svg class="su" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="mo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a class="btn2" href="{up}demo/">{e(u['demo_btn'])}</a><a class="btn" href="brief/">{e(u['start'])}</a></div>
+<div class="acts"><button class="tg" type="button" aria-label="Theme" onclick="var d=document.documentElement,k=d.classList.toggle('dark');try{{localStorage.setItem('theme',k?'dark':'light')}}catch(e){{}}"><svg class="su" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="mo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a class="btn2" href="{up}demo/?l={k}">{e(u['demo_btn'])}</a><a class="btn" href="brief/">{e(u['start'])}</a></div>
 </nav></div></div>
 <main>
 <header id="top" class="w hero">
@@ -528,7 +530,7 @@ def page(k):
 <span class="chip">{ROCKET}{e(u['chip'])}</span>
 <h1>{h1}</h1>
 <p class="lede">{e(d['lede'])}</p>
-<div class="btns"><a class="btn" href="{up}demo/">{e(d['demo'])}</a><a class="btn2" href="#prices">{e(u['price_btn'])}</a></div>
+<div class="btns"><a class="btn" href="{up}demo/?l={k}">{e(d['demo'])}</a><a class="btn2" href="#prices">{e(u['price_btn'])}</a></div>
 <div class="feats">{feats}</div>
 </div>
 <div class="stage">
@@ -570,3 +572,6 @@ for k in ORDER:
     with open(bp, "w", encoding="utf-8") as f:
         f.write(brief_page(k, T, ROBOT, WA, TG, "../", e))
     print("wrote", bp)
+with open(os.path.join(OUT, "demo", "index.html"), "w", encoding="utf-8") as f:
+    f.write(make_demo(ROBOT, WA))
+print("wrote demo")

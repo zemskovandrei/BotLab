@@ -1,239 +1,147 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ka">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Демо: чат-бот для салона красоты — Botumi</title>
-<meta name="description" content="Попробуйте записаться в салон через чат-бота: услуги, цены, мастера и свободное время. Демо от Botumi, Батуми.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Botumi demo</title>
+<meta name="description" content="Demo chatbots for salons, clinics, tours, apartments, real estate, restaurants, renovation and shops — Botumi, Batumi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='10' fill='%233d5afe'/%3E%3Cpath d='M9 12h16v9H15l-4 4v-4H9z' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;600;700&family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
 <style>
-/* VOICE warm, polished, salon-front-desk friendly; a sales demo that just works
-   IDEA the salon's own messenger chat, live, with the admin's phone beside it receiving each booking
-   PICTURE a working chat in a phone frame on a deep wine band, the admin feed filling in as you book
-   COLOUR deep wine #5b1a32 dominant band, blush white ground, rose #d9466f accent for actions; night = wine-black
-   TYPE Playfair Display for titles and the salon name, Inter for chat and text
-   LAYOUT wine hero with title; stage: chat phone left, admin feed right; feature row; footer. Phone: title, chat, admin, features */
-:root{color-scheme:light dark;--bg:light-dark(#fbf4f5,#140a0e);--card:light-dark(#ffffff,#22121a);--ink:light-dark(#2a1119,#f5e6ea);--mute:light-dark(#7d5f68,#b99aa4);--wine:#5b1a32;--wine2:light-dark(#7a2747,#9c3c62);--rose:#d9466f;--roseHi:light-dark(#c2335c,#f07898);--line:light-dark(#efdfe3,#3a2029);--bot:light-dark(#f4e9ec,#2e1822);--me:#d9466f;--chat:light-dark(#fdf9fa,#1a0d13)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#f5f8ff;--card:#fff;--ink:#12162a;--mute:#5d6680;--line:#e3e8f3;--soft:#f1f4ff;--a:#3d5afe;--grad:linear-gradient(95deg,#4a5cff,#2f8bff 55%,#22c3f3);--u:#fff;--bo:#eef0ff}
+html.dark{--bg:#0d1120;--card:rgba(255,255,255,.055);--ink:#eef1ff;--mute:#a9b1cc;--line:rgba(255,255,255,.12);--soft:rgba(255,255,255,.05);--a:#8fa0ff;--u:#1d2340;--bo:#232b52}
 *{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.sname{font-family:"Playfair Display",Georgia,serif}
-.hero{background:var(--wine);color:#fff;padding:clamp(26px,4vw,48px) max(5vw,16px) 120px}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;font-weight:700;text-wrap:balance}
-.lede{margin:0;max-width:62ch;font-size:17px;opacity:.92}
-.stage{max-width:1240px;margin:-92px auto 0;padding:0 max(5vw,16px);display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
-.phone{background:var(--card);border-radius:28px;box-shadow:0 2px 4px rgba(60,10,30,.1),0 24px 60px -20px rgba(60,10,30,.45);overflow:hidden;display:flex;flex-direction:column;height:clamp(560px,80vh,720px);border:1px solid var(--line)}
-.chead{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--wine2);color:#fff}
-.ava{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--wine);display:grid;place-items:center;font:700 20px "Playfair Display",serif;flex:none}
-.sname{font-size:18px;font-weight:700;line-height:1.1}
-.stat{font-size:13px;opacity:.85}
-.reset{margin-left:auto;background:rgba(255,255,255,.15);border:0;color:#fff;font:500 13px Inter,sans-serif;border-radius:999px;padding:0 12px;min-height:34px;cursor:pointer}
-.reset:hover{background:rgba(255,255,255,.28)}
-.msgs{flex:1;overflow-y:auto;padding:16px 14px 8px;background:var(--chat);display:flex;flex-direction:column;gap:8px}
-.m{max-width:85%;padding:9px 13px;border-radius:18px;white-space:pre-line;overflow-wrap:anywhere;font-size:15px;line-height:1.45}
-.m.b{background:var(--bot);align-self:flex-start;border-bottom-left-radius:6px}
-.m.u{background:var(--me);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
-.m b{font-weight:600}
-.typing{align-self:flex-start;background:var(--bot);border-radius:18px;padding:12px 14px;display:flex;gap:4px}
-.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);opacity:.5}
-@media(prefers-reduced-motion:no-preference){.typing i{animation:t 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes t{50%{opacity:1;transform:translateY(-3px)}}.m{animation:pop .2s ease-out}@keyframes pop{from{opacity:0;transform:translateY(6px)}}}
-.qr{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:var(--chat);border-top:1px solid var(--line)}
-.qr:empty{display:none}
-.qb{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--roseHi);background:var(--card);color:var(--roseHi);cursor:pointer}
-.qb:hover{background:var(--roseHi);color:#fff}
-.qb.off{border-color:var(--line);color:var(--mute);text-decoration:line-through;cursor:default;background:transparent}
-.inp{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--card)}
-.inp input{flex:1;font:16px Inter,sans-serif;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;background:var(--chat);color:var(--ink)}
-.inp input:focus{outline:none;border-color:var(--roseHi)}
-.send{width:44px;height:44px;border-radius:50%;border:0;background:var(--rose);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
-.send:hover{filter:brightness(.92)}
-:focus-visible{outline:3px solid var(--roseHi);outline-offset:2px}
-.admin{background:var(--card);border-radius:22px;border:1px solid var(--line);box-shadow:0 12px 40px -24px rgba(60,10,30,.4);padding:clamp(18px,2.4vw,28px);margin-top:clamp(0px,6vw,60px)}
-@media(max-width:860px){.admin{margin-top:0}}
-.admin h2{font-size:clamp(24px,3vw,30px);line-height:1.1;margin:0 0 4px}
-.sub{color:var(--mute);margin:0 0 16px;max-width:60ch}
-.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.kpi{background:var(--bot);border-radius:14px;padding:10px 16px;min-width:120px}
-.kpi b{display:block;font:700 28px "Playfair Display",serif;color:var(--roseHi);line-height:1.1}
-.kpi span{font-size:13px;color:var(--mute)}
-.feed{display:flex;flex-direction:column;gap:10px;max-height:470px;overflow-y:auto}
-.card{border:1px solid var(--line);border-left:4px solid var(--rose);border-radius:12px;padding:12px 14px;background:var(--chat)}
-.card.q{border-left-color:#c8963e}
-.card h3{font:600 15px Inter,sans-serif;margin:0 0 6px;display:flex;justify-content:space-between;gap:10px}
-.card h3 time{color:var(--mute);font-weight:400;font-size:13px;white-space:nowrap}
-.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:0;font-size:14px}
-.card dt{color:var(--mute)}
-.card dd{margin:0;overflow-wrap:anywhere}
-.empty{border:1.5px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--mute)}
-.feats{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,56px) max(5vw,16px) 12px}
-.feats h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 18px}
-.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:22px;margin:0;padding:0;list-style:none}
-.fl li{border-top:2px solid var(--rose);padding-top:12px}
-.fl b{display:block;font-size:17px;margin-bottom:4px}
-.fl span{color:var(--mute);font-size:15px}
-footer{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 36px;color:var(--mute);font-size:14px}
-@media(max-width:600px){.phone{height:76vh;min-height:520px;border-radius:22px}.m{font-size:15px}}
+body{margin:0;font:16px/1.55 Inter,"Noto Sans Georgian",system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+html.dark body{background:radial-gradient(800px 600px at 85% -5%,rgba(61,90,254,.32),transparent 60%),radial-gradient(700px 600px at -10% 60%,rgba(34,195,243,.12),transparent 60%),#0d1120;background-attachment:fixed}
+a{color:var(--a)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px Manrope,"Noto Sans Georgian",sans-serif;color:var(--ink);text-decoration:none}
+.logo svg{width:40px;height:40px}
+.hr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lg{display:flex;gap:4px}.lg button{font:inherit;font-size:13px;font-weight:700;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 11px;cursor:pointer}
+.lg button.on{background:var(--grad);color:#fff;border-color:transparent}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;color:#fff;background:var(--grad);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;box-shadow:0 12px 28px -12px rgba(61,90,254,.7)}
+h1{font:600 clamp(30px,4vw,48px)/1.1 Manrope,"Noto Sans Georgian",sans-serif;letter-spacing:-.02em;margin:18px 0 10px}
+.sub{color:var(--mute);margin:0 0 22px;max-width:680px;font-size:17px}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:thin}
+.tab{display:flex;align-items:center;gap:8px;white-space:nowrap;font:inherit;font-weight:600;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;transition:border-color .2s,transform .2s}
+.tab:hover{transform:translateY(-1px);border-color:var(--a)}
+.tab[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent}
+.tab{flex:none}.tab svg{width:18px;height:18px;flex:none}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;padding-bottom:50px}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:640px;box-shadow:0 30px 70px -40px rgba(18,22,42,.5);backdrop-filter:blur(14px)}
+.ch{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--grad);color:#fff}
+.av{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.av svg{width:22px;height:22px}
+.ch b{display:block}.ch span{font-size:13px;opacity:.85}
+.ch button{margin-left:auto;font:inherit;font-size:13px;color:#fff;background:rgba(255,255,255,.18);border:0;border-radius:999px;padding:7px 12px;cursor:pointer}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:84%;padding:10px 14px;border-radius:18px;white-space:pre-line;animation:pop .3s ease-out}
+.m.b{align-self:flex-start;background:var(--bo);border-bottom-left-radius:5px}
+.m.u{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:5px}
+.typing{align-self:flex-start;background:var(--bo);border-radius:16px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--a);animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.qr{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
+.qb{font:inherit;font-size:14px;font-weight:600;color:var(--a);background:transparent;border:1.5px solid var(--a);border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .2s,color .2s}
+.qb:hover{background:var(--a);color:#fff}
+form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+input{flex:1;font:inherit;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+input:focus{outline:2px solid var(--a)}
+form button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:0 18px;color:#fff;background:var(--grad);cursor:pointer}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px;min-height:640px;backdrop-filter:blur(14px)}
+.panel h2{margin:0;font:700 22px Manrope,"Noto Sans Georgian",sans-serif}
+.panel p.ps{margin:4px 0 16px;color:var(--mute);font-size:14px}
+.kpi{display:inline-flex;gap:8px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;margin-bottom:14px}
+.kpi b{color:var(--a)}
+.empty{color:var(--mute);border:1.5px dashed var(--line);border-radius:18px;padding:30px;text-align:center}
+.card{border:1px solid var(--line);border-left:4px solid #22c3f3;background:var(--soft);border-radius:16px;padding:14px 16px;margin-bottom:12px;animation:pop .35s ease-out}
+.card.q{border-left-color:#ff6f59}
+.card header{padding:0;margin-bottom:6px;font-weight:700}
+.card header small{color:var(--mute);font-weight:500}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:14px}
+.card dt{color:var(--mute)}.card dd{margin:0}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes dot{50%{transform:translateY(-3px);opacity:.4}}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.panel{min-height:0}.chat{height:560px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <a href="../" style="display:inline-block;margin-bottom:14px;color:#f2c9d5;text-decoration:none;font-weight:600">← Botumi: чат-боты для бизнеса</a>
-  <h1>Чат-бот для салона красоты</h1>
-  <p class="lede">Попробуйте записаться как клиент: бот покажет услуги и цены, свободное время мастеров и подтвердит запись. Справа видно, как заявка сразу приходит администратору.</p>
-</div></header>
-
-<main>
-<div class="stage">
-  <section class="phone" aria-label="Чат с ботом салона">
-    <div class="chead">
-      <div class="ava" aria-hidden="true">L</div>
-      <div><div class="sname">Studio Lumière</div><div class="stat">бот · отвечает сразу, 24/7</div></div>
-      <button class="reset" id="reset" type="button">Заново</button>
-    </div>
-    <div class="msgs" id="msgs" aria-live="polite"></div>
-    <div class="qr" id="qr"></div>
-    <form class="inp" id="form" autocomplete="off">
-      <input id="txt" placeholder="Напишите сообщение…" aria-label="Сообщение" maxlength="300">
-      <button class="send" type="submit" aria-label="Отправить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </form>
-  </section>
-
-  <section class="admin" aria-label="Заявки администратора">
-    <h2>Что видит администратор</h2>
-    <p class="sub">Каждая запись и каждый вопрос приходят в Telegram или WhatsApp салона с именем, телефоном, услугой и временем. Звонить и переспрашивать не нужно.</p>
-    <div class="kpis">
-      <div class="kpi"><b id="kB">0</b><span>записей</span></div>
-      <div class="kpi"><b id="kQ">0</b><span>вопросов</span></div>
-      <div class="kpi"><b id="kS">0 ₾</b><span>сумма записей</span></div>
-    </div>
-    <div class="feed" id="feed"></div>
-  </section>
+<div class="w">
+<header><a class="logo" id="t_home" href="../"><svg viewBox="160 70 400 400" aria-hidden="true"><defs> <radialGradient id="bg" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#4fc3ff"/><stop offset=".6" stop-color="#1786d8"/><stop offset="1" stop-color="#0b4f8f"/></radialGradient> <radialGradient id="white" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef3f8"/><stop offset="1" stop-color="#b9c6d4"/></radialGradient> <radialGradient id="visor" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#2a4d7a"/><stop offset=".7" stop-color="#0d1f3a"/><stop offset="1" stop-color="#060f1f"/></radialGradient> <radialGradient id="eye" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#d9fbff"/><stop offset=".45" stop-color="#5ee7ff"/><stop offset="1" stop-color="#0aa4d6"/></radialGradient> <radialGradient id="gold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff1a8"/><stop offset=".5" stop-color="#ffc531"/><stop offset="1" stop-color="#d98a00"/></radialGradient> <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#1b3a6b" flood-opacity=".55"/></filter> <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter> </defs> <ellipse class="rshadow" cx="360" cy="650" rx="170" ry="22" fill="#1b3a6b" opacity=".35"/> <g class="rbody" filter="url(#sh)" transform="translate(360 395) scale(.86) translate(-375 -370)"> <path d="M255 520 Q255 470 300 465 H420 Q465 470 465 520 V600 Q465 640 425 640 H295 Q255 640 255 600Z" fill="url(#white)"/> <circle cx="360" cy="550" r="26" fill="url(#eye)" opacity=".9"/> <path d="M255 500 Q215 520 220 590" stroke="url(#white)" stroke-width="38" stroke-linecap="round" fill="none"/> <circle cx="221" cy="596" r="24" fill="url(#gold)"/> <g class="wave"><path d="M462 505 Q575 480 600 330" stroke="url(#white)" stroke-width="38" stroke-linecap="round" fill="none"/> <g transform="translate(58,-58) rotate(12 545 368)"><rect x="520" y="330" width="52" height="62" rx="24" fill="url(#gold)"/><rect x="523" y="306" width="13" height="34" rx="6.5" fill="url(#gold)"/><rect x="539" y="298" width="13" height="40" rx="6.5" fill="url(#gold)"/><rect x="555" y="302" width="13" height="38" rx="6.5" fill="url(#gold)"/></g></g> <rect x="330" y="440" width="60" height="34" rx="12" fill="#9fb0c2"/> <rect x="165" y="270" width="46" height="120" rx="23" fill="url(#gold)"/><rect x="509" y="270" width="46" height="120" rx="23" fill="url(#gold)"/> <path d="M360 165 Q352 130 372 105" stroke="#d7e1ea" stroke-width="10" fill="none" stroke-linecap="round"/> <circle cx="375" cy="98" r="22" fill="url(#gold)"/><circle cx="368" cy="91" r="6" fill="#fff" opacity=".8"/> <rect x="190" y="160" width="340" height="290" rx="120" fill="url(#white)"/> <rect x="232" y="228" width="256" height="150" rx="72" fill="url(#visor)"/> <path d="M262 250 Q330 232 420 240" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".28" fill="none"/> <g class="eyes"><ellipse cx="310" cy="305" rx="27" ry="34" fill="url(#eye)"/><ellipse cx="410" cy="305" rx="27" ry="34" fill="url(#eye)"/> <circle cx="318" cy="293" r="9" fill="#fff"/><circle cx="418" cy="293" r="9" fill="#fff"/> <circle cx="303" cy="318" r="4" fill="#fff" opacity=".7"/><circle cx="403" cy="318" r="4" fill="#fff" opacity=".7"/> </g><ellipse cx="270" cy="345" rx="18" ry="10" fill="#ff7aa8" opacity=".55"/><ellipse cx="450" cy="345" rx="18" ry="10" fill="#ff7aa8" opacity=".55"/> <path d="M325 348 Q360 375 395 348" fill="none" stroke="#5ee7ff" stroke-width="10" stroke-linecap="round"/> <ellipse cx="270" cy="195" rx="55" ry="20" fill="#fff" opacity=".7" transform="rotate(-15 270 195)"/> </g></svg>Botumi</a>
+<div class="hr"><div class="lg"><button type="button" data-l="ka">GE</button><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button></div>
+<a class="btn" id="t_order" target="_blank" rel="noopener" href="https://wa.me/995557606495"></a></div></header>
+<h1 id="t_h"></h1><p class="sub" id="t_sub"></p>
+<div class="tabs" id="tabs"></div>
+<div class="grid">
+<section class="chat" aria-label="Chat"><div class="ch"><div class="av" id="bico"></div><div><b id="biz"></b><span id="st"></span></div><button type="button" id="rs"></button></div>
+<div class="msgs" id="msgs" aria-live="polite"></div><div class="qr" id="qr"></div>
+<form id="f"><input id="in" autocomplete="off" aria-label="Message"><button type="submit" id="t_send"></button></form></section>
+<section class="panel"><h2 id="t_panel"></h2><p class="ps" id="t_panelsub"></p><div class="kpi"><b id="cnt">0</b> <span id="t_leads"></span></div>
+<div class="empty" id="t_empty"></div><div id="feed"></div><div id="empty" hidden></div></section>
 </div>
-
-<section class="feats">
-  <h2>Что бот делает за администратора</h2>
-  <ul class="fl">
-    <li><b>Записывает 24/7</b><span>Клиент выбирает услугу, мастера, день и свободное время, даже ночью и в выходные.</span></li>
-    <li><b>Отвечает на вопросы</b><span>Цены, адрес, часы работы, оплата, парковка — сразу, без ожидания.</span></li>
-    <li><b>Напоминает о визите</b><span>Сообщение за 2 часа до записи, чтобы клиенты не забывали и не срывали время.</span></li>
-    <li><b>Передаёт заявки</b><span>Готовая карточка клиента приходит в Telegram, WhatsApp или CRM салона.</span></li>
-  </ul>
-</section>
-</main>
-
-<footer><a href="/" style="color:inherit;font-weight:600">← Botumi — чат-боты для бизнеса в Батуми</a><br>Демонстрация. Салон Studio Lumière, мастера, адрес и цены вымышлены и настраиваются под каждый салон.</footer>
-
+</div>
 <script>
-{
-const CATS=[
- {id:'nails',n:'Ногти',m:['Нино','Анна'],s:[['Маникюр с покрытием',60],['Педикюр с покрытием',80],['Наращивание ногтей',110]]},
- {id:'hair',n:'Волосы',m:['Тамара','Ольга'],s:[['Женская стрижка',70],['Окрашивание в один тон',150],['Укладка',50]]},
- {id:'brows',n:'Брови и ресницы',m:['Мариам'],s:[['Коррекция и окрашивание бровей',40],['Наращивание ресниц',90],['Ламинирование ресниц',70]]},
- {id:'face',n:'Лицо',m:['Екатерина'],s:[['Чистка лица',100],['Уходовая процедура',90]]}];
-const INFO='Мы в центре Батуми, ул. Руставели (демо-адрес).\nРаботаем ежедневно с 10:00 до 21:00.\nОплата наличными или картой, рядом есть парковка.';
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const $=id=>document.getElementById(id);
-const msgs=$('msgs'),qr=$('qr'),feed=$('feed');
-let wait=null,B={},queue=Promise.resolve(),lastText='',stats={b:0,q:0,s:0};
-
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const scroll=()=>{msgs.scrollTop=msgs.scrollHeight};
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function add(cls,html){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;msgs.appendChild(d);scroll()}
-function me(t){add('u',esc(t))}
-function bot(html,btns){
- qr.innerHTML='';
- queue=queue.then(async()=>{
-  const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(t);scroll();
-  await sleep(RM?150:Math.min(1100,350+html.length*6));t.remove();add('b',html);
-  if(btns)setQ(btns);
- });
-}
-function setQ(btns){
- qr.innerHTML='';
- btns.forEach(([t,f,off])=>{const b=document.createElement('button');b.type='button';b.className='qb'+(off?' off':'');b.textContent=t;
-  if(off){b.disabled=true;b.title='Занято'}else b.onclick=()=>{me(t);f()};qr.appendChild(b)});
-}
-const MENU=[['Записаться',book],['Услуги и цены',prices],['Адрес и часы',info],['Задать вопрос',ask]];
-const toMenu=['В меню',menu];
-
-function start(){bot('Здравствуйте! Я помощник салона <b>Studio Lumière</b>.\nЗапишу вас к мастеру, подскажу цены и свободное время. Можно нажимать кнопки или просто писать.',MENU)}
-function menu(){wait=null;bot('Чем могу помочь?',MENU)}
-function prices(){
- bot(CATS.map(c=>'<b>'+c.n+'</b>\n'+c.s.map(s=>esc(s[0])+' — '+s[1]+' ₾').join('\n')).join('\n\n'),[['Записаться',book],toMenu]);
-}
-function info(){bot(esc(INFO),[['Записаться',book],toMenu])}
-function ask(){wait='q';bot('Напишите ваш вопрос, я передам его администратору. Обычно отвечаем в течение 15 минут.',[toMenu])}
-
-function book(){B={};wait=null;bot('На какую услугу хотите записаться?',CATS.map(c=>[c.n,()=>pickCat(c)]).concat([toMenu]))}
-function pickCat(c){B.c=c;bot('Выберите процедуру:',c.s.map(s=>[s[0]+' · '+s[1]+' ₾',()=>pickSvc(s)]).concat([['Назад',book]]))}
-function pickSvc(s){B.s=s;
- if(B.c.m.length>1)bot('К какому мастеру?',B.c.m.map(m=>[m,()=>pickM(m)]).concat([['Любой свободный',()=>pickM('Любой')]]));
- else pickM(B.c.m[0],true);
-}
-function pickM(m,only){B.m=m;
- const days=[];const now=new Date();
- for(let i=0;i<6;i++){const d=new Date(now);d.setDate(now.getDate()+i);days.push(d)}
- const lbl=(d,i)=>i===0?'Сегодня':i===1?'Завтра':d.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'});
- bot((only?'Процедуру проводит мастер <b>'+esc(m)+'</b>. ':'')+'На какой день?',days.map((d,i)=>[lbl(d,i),()=>pickD(d,lbl(d,i))]));
-}
-function busy(key){let h=0;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;return h%3===0}
-function pickD(d,l){B.d=d;B.dl=l;
- const now=new Date(),today=d.toDateString()===now.toDateString();const btn=[];
- for(let h=10;h<=20;h++){if(today&&h<=now.getHours()+1)continue;const t=String(h).padStart(2,'0')+':00';btn.push([t,()=>pickT(t),busy(d.toDateString()+B.m+t)])}
- if(!btn.some(b=>!b[2])){bot('На этот день всё занято. Выберите другой день:',[['Другой день',()=>pickM(B.m)]]);return}
- bot('Свободное время на '+esc(l.toLowerCase())+'. Зачёркнутое уже занято:',btn.concat([['Другой день',()=>pickM(B.m)]]));
-}
-function pickT(t){B.t=t;wait='name';bot('Отлично! Как вас зовут?')}
-function summary(){return '<b>'+esc(B.s[0])+'</b>\nМастер: '+esc(B.m)+'\n'+esc(B.dl)+', '+B.t+'\nСтоимость: '+B.s[1]+' ₾\nИмя: '+esc(B.name)+'\nТелефон: '+esc(B.ph)}
-function confirm(){bot('Проверьте, всё верно?\n\n'+summary(),[['Подтвердить',done],['Изменить время',()=>pickD(B.d,B.dl)],['Отменить',menu]])}
-function done(){
- wait=null;card('b','Новая запись',[['Услуга',B.s[0]],['Мастер',B.m],['Когда',B.dl+', '+B.t],['Сумма',B.s[1]+' ₾'],['Клиент',B.name],['Телефон',B.ph]]);
- stats.b++;stats.s+=B.s[1];kp();
- bot('Готово, вы записаны! Ждём вас '+esc(B.dl.toLowerCase())+' в '+B.t+'.\nЯ напомню о визите за 2 часа. Если планы изменятся, просто напишите «перенести».',[['Записаться ещё',book],toMenu]);
-}
-function sendQ(t){card('q','Вопрос клиента',[['Сообщение',t]]);stats.q++;kp();
- bot('Спасибо! Передал вопрос администратору, вам ответят здесь же в течение 15 минут.',[toMenu])}
-
-function card(type,title,rows){
- feed.querySelector('.empty')?.remove();
- const c=document.createElement('article');c.className='card'+(type==='q'?' q':'');
- const tm=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
- c.innerHTML='<h3><span>'+esc(title)+'</span><time>'+tm+'</time></h3><dl>'+rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>';
- feed.prepend(c);
-}
-function kp(){$('kB').textContent=stats.b;$('kQ').textContent=stats.q;$('kS').textContent=stats.s+' ₾'}
-function emptyFeed(){feed.innerHTML='<div class="empty">Пока заявок нет. Запишитесь в чате, и карточка клиента появится здесь.</div>'}
-
-function free(t){
- const s=t.toLowerCase();
- const cat=[[/маник|педик|ногт|нараст.*ногт/,'nails'],[/стриж|окраш|волос|уклад|прическ|причёск/,'hair'],[/бров|ресниц|ламин/,'brows'],[/чистк|лиц|уход/,'face']].find(x=>x[0].test(s));
- if(/^(привет|здравств|добр|салам|hello|hi)/.test(s)){bot('Здравствуйте! Рад помочь.',MENU);return}
- if(/перенес|перенос|отмен/.test(s)){card('q','Перенос или отмена',[['Сообщение',t]]);stats.q++;kp();bot('Передал администратору, он свяжется с вами, чтобы подобрать новое время. Или можно сразу выбрать другое время самому:',[['Записаться заново',book],toMenu]);return}
- if(/цен|сколько|стоим|прайс|стоит/.test(s)){if(cat){const c=CATS.find(x=>x.id===cat[1]);bot('<b>'+c.n+'</b>\n'+c.s.map(x=>esc(x[0])+' — '+x[1]+' ₾').join('\n'),[['Записаться на '+c.n.toLowerCase(),()=>pickCat(c)],toMenu])}else prices();return}
- if(cat&&/запис|хочу|можно|свобод|время/.test(s)||/запис/.test(s)&&cat){pickCat(CATS.find(x=>x.id===cat[1]));return}
- if(/запис|свобод|окошк|окно/.test(s)){book();return}
- if(cat){const c=CATS.find(x=>x.id===cat[1]);bot('По направлению «'+c.n.toLowerCase()+'» у нас:\n'+c.s.map(x=>esc(x[0])+' — '+x[1]+' ₾').join('\n'),[['Записаться',()=>pickCat(c)],toMenu]);return}
- if(/адрес|где|добрат|парков|час|работа|откры|выходн|оплат|карт/.test(s)){info();return}
- if(/спасиб|благодар/.test(s)){bot('Пожалуйста! Будем рады вас видеть.',[toMenu]);return}
- lastText=t;bot('Не уверен, что правильно понял. Передать ваш вопрос администратору?',[['Да, передать',()=>sendQ(lastText)],toMenu]);
-}
-
-$('form').addEventListener('submit',e=>{
- e.preventDefault();const i=$('txt'),t=i.value.trim();if(!t)return;i.value='';me(t);qr.innerHTML='';
- if(wait==='name'){if(t.length<2){bot('Напишите, пожалуйста, ваше имя.');return}B.name=t.slice(0,40);wait='ph';bot('Приятно познакомиться, '+esc(B.name)+'! Оставьте номер телефона для подтверждения записи.');return}
- if(wait==='ph'){const d=t.replace(/\D/g,'');if(d.length<9){bot('Похоже, в номере не хватает цифр. Напишите, например: +995 555 12 34 56');return}B.ph=t.slice(0,25);wait=null;confirm();return}
- if(wait==='q'){wait=null;sendQ(t);return}
- free(t);
-});
-$('reset').addEventListener('click',()=>{msgs.innerHTML='';qr.innerHTML='';wait=null;B={};stats={b:0,q:0,s:0};kp();emptyFeed();queue=Promise.resolve();start()});
-emptyFeed();start();
-}
+var U={"ru": {"title": "Демо чат-ботов — Botumi", "h": "Попробуйте бота для своего бизнеса", "sub": "Выберите сферу и пройдите диалог как клиент. Справа видно, что получает владелец.", "order": "Заказать такого бота", "home": "← Botumi", "online": "онлайн · отвечает сразу", "prices": "Цены и услуги", "faq": "Частые вопросы", "ask": "Задать вопрос", "menu": "В меню", "back": "Назад", "restart": "Начать заново", "when": "Когда удобно?", "today": "Сегодня", "tomorrow": "Завтра", "time": "Выберите время:", "name": "Как вас зовут?", "phone": "Ваш телефон или Telegram?", "check": "Проверьте, всё верно?", "ok": "Подтвердить", "cancel": "Отменить", "done": "Готово! Заявка уже у менеджера, с вами свяжутся в течение 15 минут.", "askq": "Напишите вопрос, я передам его менеджеру.", "qsent": "Спасибо! Передал ваш вопрос менеджеру.", "pickq": "Выберите вопрос:", "unknown": "Я передам ваше сообщение менеджеру. А пока можно выбрать вариант на кнопках.", "help": "Чем ещё помочь?", "panel": "Так заявки видит владелец", "panelsub": "Каждая заявка приходит в Telegram, WhatsApp или CRM", "empty": "Пока пусто. Пройдите диалог в чате слева.", "lead": "Новая заявка", "question": "Вопрос клиента", "ph": "Напишите сообщение…", "send": "Отправить", "name_l": "Имя", "phone_l": "Контакт", "date_l": "Дата", "time_l": "Время", "est": "Ориентировочно", "msg_l": "Сообщение", "leads": "заявок", "wa": "Здравствуйте! Хочу такого чат-бота для своего бизнеса."}, "en": {"title": "Chatbot demos — Botumi", "h": "Try a bot for your business", "sub": "Pick an industry and chat as a customer. On the right you see what the owner receives.", "order": "Order a bot like this", "home": "← Botumi", "online": "online · replies instantly", "prices": "Prices & services", "faq": "FAQ", "ask": "Ask a question", "menu": "Menu", "back": "Back", "restart": "Start over", "when": "When suits you?", "today": "Today", "tomorrow": "Tomorrow", "time": "Pick a time:", "name": "What's your name?", "phone": "Your phone or Telegram?", "check": "Please check the details:", "ok": "Confirm", "cancel": "Cancel", "done": "Done! The request is with a manager, they'll contact you within 15 minutes.", "askq": "Type your question and I'll pass it to a manager.", "qsent": "Thanks! Your question has been passed to a manager.", "pickq": "Pick a question:", "unknown": "I'll pass your message to a manager. Meanwhile you can use the buttons.", "help": "Anything else?", "panel": "What the owner sees", "panelsub": "Every request arrives in Telegram, WhatsApp or a CRM", "empty": "Nothing yet. Go through the chat on the left.", "lead": "New request", "question": "Customer question", "ph": "Type a message…", "send": "Send", "name_l": "Name", "phone_l": "Contact", "date_l": "Date", "time_l": "Time", "est": "Estimate", "msg_l": "Message", "leads": "requests", "wa": "Hello! I'd like a chatbot like this for my business."}, "ka": {"title": "ჩატბოტების დემო — Botumi", "h": "სცადეთ ბოტი თქვენი ბიზნესისთვის", "sub": "აირჩიეთ სფერო და გაიარეთ დიალოგი, როგორც მომხმარებელმა. მარჯვნივ ჩანს, რას იღებს მფლობელი.", "order": "ასეთი ბოტის შეკვეთა", "home": "← Botumi", "online": "ონლაინ · პასუხობს მაშინვე", "prices": "ფასები და მომსახურება", "faq": "ხშირი კითხვები", "ask": "კითხვის დასმა", "menu": "მენიუ", "back": "უკან", "restart": "თავიდან", "when": "როდის გაწყობთ?", "today": "დღეს", "tomorrow": "ხვალ", "time": "აირჩიეთ დრო:", "name": "რა გქვიათ?", "phone": "თქვენი ტელეფონი ან Telegram?", "check": "გადაამოწმეთ, ყველაფერი სწორია?", "ok": "დადასტურება", "cancel": "გაუქმება", "done": "მზადაა! განაცხადი უკვე მენეჯერთანაა, 15 წუთში დაგიკავშირდებიან.", "askq": "დაწერეთ კითხვა და გადავცემ მენეჯერს.", "qsent": "გმადლობთ! თქვენი კითხვა მენეჯერს გადავეცი.", "pickq": "აირჩიეთ კითხვა:", "unknown": "თქვენს შეტყობინებას მენეჯერს გადავცემ. მანამდე შეგიძლიათ ღილაკები გამოიყენოთ.", "help": "კიდევ რით დაგეხმაროთ?", "panel": "ასე ხედავს განაცხადებს მფლობელი", "panelsub": "ყოველი განაცხადი მოდის Telegram-ში, WhatsApp-ში ან CRM-ში", "empty": "ჯერ ცარიელია. გაიარეთ დიალოგი მარცხნივ.", "lead": "ახალი განაცხადი", "question": "მომხმარებლის კითხვა", "ph": "დაწერეთ შეტყობინება…", "send": "გაგზავნა", "name_l": "სახელი", "phone_l": "კონტაქტი", "date_l": "თარიღი", "time_l": "დრო", "est": "დაახლოებით", "msg_l": "შეტყობინება", "leads": "განაცხადი", "wa": "გამარჯობა! მინდა ასეთი ჩატბოტი ჩემი ბიზნესისთვის."}},NI={"salon": {"ru": {"tab": "Салон красоты", "biz": "Studio Lumière", "greet": "Здравствуйте! Я помощник салона Studio Lumière. Запишу к мастеру, подскажу цены и свободное время.", "btn": "Записаться", "steps": [["Какая услуга?", ["Маникюр · 45 ₾", "Педикюр · 60 ₾", "Стрижка · 40 ₾", "Окрашивание · 120 ₾"]], ["К какому мастеру?", ["Нино", "Мариам", "Любой свободный"]]], "info": "Маникюр от 45 ₾, педикюр от 60 ₾, стрижка от 40 ₾, окрашивание от 120 ₾.\nЕжедневно 10:00–20:00, центр Батуми.", "faq": [["Есть парковка?", "Да, рядом с салоном есть бесплатная парковка."], ["Можно оплатить картой?", "Да, принимаем карты и наличные."]], "lead": "Запись"}, "en": {"tab": "Beauty salon", "biz": "Studio Lumière", "greet": "Hello! I'm the Studio Lumière assistant. I can book you with a master and tell you prices and free slots.", "btn": "Book now", "steps": [["Which service?", ["Manicure · 45 ₾", "Pedicure · 60 ₾", "Haircut · 40 ₾", "Coloring · 120 ₾"]], ["Which master?", ["Nino", "Mariam", "Anyone available"]]], "info": "Manicure from 45 ₾, pedicure from 60 ₾, haircut from 40 ₾, coloring from 120 ₾.\nDaily 10:00–20:00, Batumi centre.", "faq": [["Is there parking?", "Yes, there is free parking next to the salon."], ["Can I pay by card?", "Yes, we accept cards and cash."]], "lead": "Booking"}, "ka": {"tab": "სილამაზის სალონი", "biz": "Studio Lumière", "greet": "გამარჯობა! მე ვარ სალონ Studio Lumière-ის ასისტენტი. ჩაგწერთ ოსტატთან და გეტყვით ფასებსა და თავისუფალ დროს.", "btn": "ჩაწერა", "steps": [["რომელი მომსახურება?", ["მანიკური · 45 ₾", "პედიკური · 60 ₾", "თმის შეჭრა · 40 ₾", "შეღებვა · 120 ₾"]], ["რომელ ოსტატთან?", ["ნინო", "მარიამი", "ნებისმიერი თავისუფალი"]]], "info": "მანიკური 45 ₾-დან, პედიკური 60 ₾-დან, თმის შეჭრა 40 ₾-დან, შეღებვა 120 ₾-დან.\nყოველდღე 10:00–20:00, ბათუმის ცენტრი.", "faq": [["გაქვთ პარკინგი?", "დიახ, სალონთან უფასო პარკინგია."], ["შეიძლება ბარათით გადახდა?", "დიახ, ვიღებთ ბარათს და ნაღდ ფულს."]], "lead": "ჩაწერა"}, "date": true, "times": true, "calc": false}, "dent": {"ru": {"tab": "Стоматология", "biz": "Smile Clinic", "greet": "Здравствуйте! Это Smile Clinic. Запишу на приём и отвечу на вопросы о лечении и ценах.", "btn": "Записаться на приём", "steps": [["Что беспокоит?", ["Болит зуб", "Чистка", "Отбеливание", "Импланты", "Консультация"]], ["К какому врачу?", ["Терапевт", "Ортопед", "Хирург", "Не знаю, подскажите"]]], "info": "Консультация бесплатно, чистка 90 ₾, лечение кариеса от 120 ₾, отбеливание 350 ₾, имплант от 1 400 ₾.\nПн–Сб 9:00–19:00.", "faq": [["Лечить больно?", "Мы используем современную анестезию, лечение проходит без боли."], ["Врачи говорят по-английски?", "Да, на грузинском, русском и английском."]], "lead": "Запись на приём"}, "en": {"tab": "Dental clinic", "biz": "Smile Clinic", "greet": "Hello! This is Smile Clinic. I can book an appointment and answer questions about treatment and prices.", "btn": "Book appointment", "steps": [["What's the problem?", ["Toothache", "Cleaning", "Whitening", "Implants", "Consultation"]], ["Which doctor?", ["Dentist", "Prosthodontist", "Surgeon", "Not sure, advise me"]]], "info": "Consultation free, cleaning 90 ₾, cavity treatment from 120 ₾, whitening 350 ₾, implant from 1,400 ₾.\nMon–Sat 9:00–19:00.", "faq": [["Does treatment hurt?", "We use modern anaesthesia, so treatment is painless."], ["Do doctors speak English?", "Yes: Georgian, Russian and English."]], "lead": "Appointment"}, "ka": {"tab": "სტომატოლოგია", "biz": "Smile Clinic", "greet": "გამარჯობა! ეს არის Smile Clinic. ჩაგწერთ ვიზიტზე და გიპასუხებთ მკურნალობისა და ფასების შესახებ.", "btn": "ვიზიტზე ჩაწერა", "steps": [["რა გაწუხებთ?", ["კბილი მტკივა", "წმენდა", "გათეთრება", "იმპლანტები", "კონსულტაცია"]], ["რომელ ექიმთან?", ["თერაპევტი", "ორთოპედი", "ქირურგი", "არ ვიცი, მირჩიეთ"]]], "info": "კონსულტაცია უფასოა, წმენდა 90 ₾, კარიესის მკურნალობა 120 ₾-დან, გათეთრება 350 ₾, იმპლანტი 1 400 ₾-დან.\nორშ–შაბ 9:00–19:00.", "faq": [["მკურნალობა მტკივნეულია?", "ვიყენებთ თანამედროვე ანესთეზიას, მკურნალობა უმტკივნეულოა."], ["ექიმები ინგლისურად საუბრობენ?", "დიახ: ქართულად, რუსულად და ინგლისურად."]], "lead": "ვიზიტზე ჩაწერა"}, "date": true, "times": true, "calc": false}, "tour": {"ru": {"tab": "Туры", "biz": "Adjara Trips", "greet": "Гамарджоба! Я помощник Adjara Trips. Помогу выбрать экскурсию и забронирую места.", "btn": "Забронировать тур", "steps": [["Какой тур?", ["Водопад Махунцети · 60 ₾", "Горная Аджария · 120 ₾", "Гонио + Ботсад · 70 ₾", "Винный тур · 150 ₾"]], ["Сколько человек?", ["1", "2", "3–4", "5 и больше"]]], "info": "Махунцети 60 ₾, Горная Аджария 120 ₾, Гонио и Ботанический сад 70 ₾, винный тур 150 ₾ с человека.\nВыезд от вашего отеля.", "faq": [["Забираете из отеля?", "Да, трансфер от отеля в Батуми включён в цену."], ["Что взять с собой?", "Удобную обувь, воду и куртку: в горах прохладнее."]], "lead": "Бронь тура"}, "en": {"tab": "Tours", "biz": "Adjara Trips", "greet": "Gamarjoba! I'm the Adjara Trips assistant. I'll help you pick a tour and book seats.", "btn": "Book a tour", "steps": [["Which tour?", ["Makhuntseti waterfall · 60 ₾", "Mountain Adjara · 120 ₾", "Gonio + Botanical garden · 70 ₾", "Wine tour · 150 ₾"]], ["How many people?", ["1", "2", "3–4", "5 or more"]]], "info": "Makhuntseti 60 ₾, Mountain Adjara 120 ₾, Gonio and Botanical garden 70 ₾, wine tour 150 ₾ per person.\nPick-up from your hotel.", "faq": [["Do you pick up from the hotel?", "Yes, hotel transfer in Batumi is included."], ["What should I bring?", "Comfortable shoes, water and a jacket: it's cooler in the mountains."]], "lead": "Tour booking"}, "ka": {"tab": "ტურები", "biz": "Adjara Trips", "greet": "გამარჯობა! მე ვარ Adjara Trips-ის ასისტენტი. დაგეხმარებით ექსკურსიის არჩევაში და დაგიჯავშნით ადგილებს.", "btn": "ტურის დაჯავშნა", "steps": [["რომელი ტური?", ["მახუნცეთის ჩანჩქერი · 60 ₾", "მთიანი აჭარა · 120 ₾", "გონიო + ბოტანიკური ბაღი · 70 ₾", "ღვინის ტური · 150 ₾"]], ["რამდენი ადამიანი?", ["1", "2", "3–4", "5 და მეტი"]]], "info": "მახუნცეთი 60 ₾, მთიანი აჭარა 120 ₾, გონიო და ბოტანიკური ბაღი 70 ₾, ღვინის ტური 150 ₾ ერთ ადამიანზე.\nგამოსვლა თქვენი სასტუმროდან.", "faq": [["სასტუმროდან წაგვიყვანთ?", "დიახ, ბათუმში სასტუმროდან ტრანსფერი ფასში შედის."], ["რა წავიღო?", "კომფორტული ფეხსაცმელი, წყალი და ქურთუკი: მთაში უფრო გრილა."]], "lead": "ტურის ჯავშანი"}, "date": true, "times": false, "calc": false}, "apt": {"ru": {"tab": "Апартаменты", "biz": "Sea View Apartments", "greet": "Здравствуйте! Это Sea View Apartments у моря. Подскажу свободные даты и забронирую номер.", "btn": "Забронировать", "steps": [["Какой номер?", ["Студия · 90 ₾/ночь", "1 спальня, вид на море · 140 ₾", "2 спальни · 200 ₾"]], ["Сколько ночей?", ["1–2", "3–5", "Неделя", "Больше недели"]], ["Сколько гостей?", ["1", "2", "3–4"]]], "info": "Студия 90 ₾, 1 спальня с видом на море 140 ₾, 2 спальни 200 ₾ за ночь.\nЗаселение с 14:00, выезд до 12:00.", "faq": [["Есть Wi-Fi?", "Да, бесплатный быстрый Wi-Fi во всех номерах."], ["Можно с животными?", "Да, с небольшими питомцами по согласованию."]], "lead": "Бронь номера"}, "en": {"tab": "Apartments", "biz": "Sea View Apartments", "greet": "Hello! This is Sea View Apartments by the sea. I'll check free dates and book a room for you.", "btn": "Book a room", "steps": [["Which room?", ["Studio · 90 ₾/night", "1 bedroom, sea view · 140 ₾", "2 bedrooms · 200 ₾"]], ["How many nights?", ["1–2", "3–5", "A week", "Longer"]], ["How many guests?", ["1", "2", "3–4"]]], "info": "Studio 90 ₾, 1 bedroom with sea view 140 ₾, 2 bedrooms 200 ₾ per night.\nCheck-in from 14:00, check-out by 12:00.", "faq": [["Is there Wi-Fi?", "Yes, free fast Wi-Fi in every room."], ["Are pets allowed?", "Yes, small pets on request."]], "lead": "Room booking"}, "ka": {"tab": "აპარტამენტები", "biz": "Sea View Apartments", "greet": "გამარჯობა! ეს არის Sea View Apartments ზღვასთან. გეტყვით თავისუფალ თარიღებს და დაგიჯავშნით ოთახს.", "btn": "დაჯავშნა", "steps": [["რომელი ოთახი?", ["სტუდიო · 90 ₾/ღამე", "1 საძინებელი, ზღვის ხედით · 140 ₾", "2 საძინებელი · 200 ₾"]], ["რამდენი ღამე?", ["1–2", "3–5", "კვირა", "კვირაზე მეტი"]], ["რამდენი სტუმარი?", ["1", "2", "3–4"]]], "info": "სტუდიო 90 ₾, 1 საძინებელი ზღვის ხედით 140 ₾, 2 საძინებელი 200 ₾ ღამეში.\nშესახლება 14:00-დან, გასვლა 12:00-მდე.", "faq": [["გაქვთ Wi-Fi?", "დიახ, უფასო სწრაფი Wi-Fi ყველა ოთახში."], ["შეიძლება ცხოველთან ერთად?", "დიახ, პატარა შინაურ ცხოველებთან შეთანხმებით."]], "lead": "ოთახის ჯავშანი"}, "date": true, "times": false, "calc": false}, "estate": {"ru": {"tab": "Недвижимость", "biz": "Batumi Homes", "greet": "Здравствуйте! Я помощник агентства Batumi Homes. Подберу квартиру под ваш бюджет и район.", "btn": "Подобрать квартиру", "steps": [["Что ищете?", ["Купить", "Снять надолго", "Снять посуточно"]], ["Сколько комнат?", ["Студия", "1 спальня", "2 спальни", "3 и больше"]], ["Бюджет?", ["до 50 000 $", "50–100 000 $", "больше 100 000 $", "аренда до 600 $/мес"]], ["Район?", ["Новый бульвар", "Старый город", "Махинджаури", "Не важно"]]], "info": "Новостройки и вторичное жильё по всему Батуми. Квартиры от 35 000 $, аренда от 400 $ в месяц.\nПоказы ежедневно.", "faq": [["Иностранец может купить квартиру?", "Да, иностранцы могут покупать квартиры в Грузии."], ["Есть рассрочка?", "Многие застройщики дают рассрочку, подберём такие варианты."]], "lead": "Заявка на подбор"}, "en": {"tab": "Real estate", "biz": "Batumi Homes", "greet": "Hello! I'm the Batumi Homes assistant. I'll find an apartment for your budget and area.", "btn": "Find an apartment", "steps": [["What are you looking for?", ["Buy", "Long-term rent", "Daily rent"]], ["How many rooms?", ["Studio", "1 bedroom", "2 bedrooms", "3 or more"]], ["Budget?", ["up to $50,000", "$50–100,000", "over $100,000", "rent up to $600/mo"]], ["Area?", ["New Boulevard", "Old Town", "Makhinjauri", "Doesn't matter"]]], "info": "New builds and resale apartments all over Batumi. Apartments from $35,000, rent from $400 a month.\nViewings every day.", "faq": [["Can a foreigner buy an apartment?", "Yes, foreigners can buy apartments in Georgia."], ["Are instalments possible?", "Many developers offer instalments, we'll find such options."]], "lead": "Search request"}, "ka": {"tab": "უძრავი ქონება", "biz": "Batumi Homes", "greet": "გამარჯობა! მე ვარ სააგენტო Batumi Homes-ის ასისტენტი. შეგირჩევთ ბინას თქვენი ბიუჯეტისა და უბნის მიხედვით.", "btn": "ბინის შერჩევა", "steps": [["რას ეძებთ?", ["ყიდვა", "გრძელვადიანი ქირა", "დღიური ქირა"]], ["რამდენი ოთახი?", ["სტუდიო", "1 საძინებელი", "2 საძინებელი", "3 და მეტი"]], ["ბიუჯეტი?", ["50 000 $-მდე", "50–100 000 $", "100 000 $-ზე მეტი", "ქირა 600 $-მდე/თვე"]], ["უბანი?", ["ახალი ბულვარი", "ძველი ქალაქი", "მახინჯაური", "სულერთია"]]], "info": "ახალი და მეორადი ბინები მთელ ბათუმში. ბინები 35 000 $-დან, ქირა 400 $-დან თვეში.\nდათვალიერება ყოველდღე.", "faq": [["უცხოელს შეუძლია ბინის ყიდვა?", "დიახ, უცხოელებს შეუძლიათ ბინის ყიდვა საქართველოში."], ["არის განვადება?", "ბევრი დეველოპერი გთავაზობთ განვადებას, ასეთ ვარიანტებს შეგირჩევთ."]], "lead": "შერჩევის განაცხადი"}, "date": false, "times": false, "calc": false}, "food": {"ru": {"tab": "Ресторан", "biz": "Adjarian House", "greet": "Гамарджоба! Это ресторан Adjarian House. Примем заказ на доставку или забронируем столик.", "btn": "Сделать заказ", "steps": [["Что закажете?", ["Хачапури по-аджарски · 18 ₾", "Хинкали, 10 шт · 15 ₾", "Шашлык · 25 ₾", "Сет на компанию · 70 ₾"]], ["Как получить?", ["Доставка", "Заберу сам", "Поем в зале"]]], "info": "Хачапури по-аджарски 18 ₾, хинкали 15 ₾, шашлык 25 ₾, сет на компанию 70 ₾.\nДоставка по Батуми 40–60 минут, бесплатно от 50 ₾.", "faq": [["Есть вегетарианские блюда?", "Да: хачапури, пхали, лобио и салаты."], ["До скольки работаете?", "Ежедневно с 11:00 до 23:00."]], "lead": "Заказ"}, "en": {"tab": "Restaurant", "biz": "Adjarian House", "greet": "Gamarjoba! This is Adjarian House restaurant. We take delivery orders and table bookings.", "btn": "Place an order", "steps": [["What would you like?", ["Adjarian khachapuri · 18 ₾", "Khinkali, 10 pcs · 15 ₾", "Shashlik · 25 ₾", "Group set · 70 ₾"]], ["How do you want it?", ["Delivery", "Pick-up", "Eat in"]]], "info": "Adjarian khachapuri 18 ₾, khinkali 15 ₾, shashlik 25 ₾, group set 70 ₾.\nDelivery in Batumi 40–60 minutes, free from 50 ₾.", "faq": [["Do you have vegetarian dishes?", "Yes: khachapuri, pkhali, lobio and salads."], ["What are your hours?", "Daily from 11:00 to 23:00."]], "lead": "Order"}, "ka": {"tab": "რესტორანი", "biz": "Adjarian House", "greet": "გამარჯობა! ეს არის რესტორანი Adjarian House. მივიღებთ შეკვეთას მიტანით ან დაგიჯავშნით მაგიდას.", "btn": "შეკვეთა", "steps": [["რას შეუკვეთავთ?", ["აჭარული ხაჭაპური · 18 ₾", "ხინკალი, 10 ც · 15 ₾", "მწვადი · 25 ₾", "სეტი კომპანიისთვის · 70 ₾"]], ["როგორ მიიღებთ?", ["მიტანა", "თავად წავიღებ", "დარბაზში"]]], "info": "აჭარული ხაჭაპური 18 ₾, ხინკალი 15 ₾, მწვადი 25 ₾, სეტი კომპანიისთვის 70 ₾.\nმიტანა ბათუმში 40–60 წუთში, 50 ₾-დან უფასოდ.", "faq": [["გაქვთ ვეგეტარიანული კერძები?", "დიახ: ხაჭაპური, ფხალი, ლობიო და სალათები."], ["რომლამდე მუშაობთ?", "ყოველდღე 11:00-დან 23:00-მდე."]], "lead": "შეკვეთა"}, "date": false, "times": true, "calc": false}, "repair": {"ru": {"tab": "Ремонт", "biz": "Remont Pro", "greet": "Здравствуйте! Это Remont Pro. Посчитаю примерную стоимость ремонта и запишу на бесплатный замер.", "btn": "Рассчитать ремонт", "steps": [["Что ремонтируем?", ["Квартира", "Дом", "Офис"]], ["Площадь?", ["до 40 м²", "40–70 м²", "70–100 м²", "больше 100 м²"]], ["Тип ремонта?", ["Косметический", "Капитальный", "Под ключ с дизайном"]]], "info": "Косметический ремонт от 80 ₾/м², капитальный от 180 ₾/м², под ключ с дизайном от 300 ₾/м².\nЗамер и смета бесплатно.", "faq": [["Сколько длится ремонт?", "Косметический 2–4 недели, капитальный 1,5–3 месяца."], ["Даёте гарантию?", "Да, гарантия на работы 1 год."]], "lead": "Заявка на замер"}, "en": {"tab": "Renovation", "biz": "Remont Pro", "greet": "Hello! This is Remont Pro. I'll estimate your renovation cost and book a free measurement.", "btn": "Estimate renovation", "steps": [["What are we renovating?", ["Apartment", "House", "Office"]], ["Area?", ["up to 40 m²", "40–70 m²", "70–100 m²", "over 100 m²"]], ["Type of work?", ["Cosmetic", "Full renovation", "Turnkey with design"]]], "info": "Cosmetic from 80 ₾/m², full renovation from 180 ₾/m², turnkey with design from 300 ₾/m².\nMeasurement and estimate are free.", "faq": [["How long does it take?", "Cosmetic 2–4 weeks, full renovation 1.5–3 months."], ["Do you give a warranty?", "Yes, a 1-year warranty on the work."]], "lead": "Measurement request"}, "ka": {"tab": "რემონტი", "biz": "Remont Pro", "greet": "გამარჯობა! ეს არის Remont Pro. დაგითვლით რემონტის სავარაუდო ღირებულებას და ჩაგწერთ უფასო აზომვაზე.", "btn": "რემონტის დათვლა", "steps": [["რას ვარემონტებთ?", ["ბინა", "სახლი", "ოფისი"]], ["ფართი?", ["40 მ²-მდე", "40–70 მ²", "70–100 მ²", "100 მ²-ზე მეტი"]], ["რემონტის ტიპი?", ["კოსმეტიკური", "კაპიტალური", "გასაღებამდე დიზაინით"]]], "info": "კოსმეტიკური რემონტი 80 ₾/მ²-დან, კაპიტალური 180 ₾/მ²-დან, გასაღებამდე დიზაინით 300 ₾/მ²-დან.\nაზომვა და ხარჯთაღრიცხვა უფასოა.", "faq": [["რამდენ ხანს გრძელდება რემონტი?", "კოსმეტიკური 2–4 კვირა, კაპიტალური 1,5–3 თვე."], ["იძლევით გარანტიას?", "დიახ, სამუშაოებზე 1 წლის გარანტია."]], "lead": "აზომვის განაცხადი"}, "date": false, "times": false, "calc": true}, "shop": {"ru": {"tab": "Магазин", "biz": "Gadget Store", "greet": "Здравствуйте! Это Gadget Store. Помогу выбрать гаджет и оформлю заказ с доставкой.", "btn": "Оформить заказ", "steps": [["Что ищете?", ["Смартфон", "Наушники", "Умные часы", "Аксессуары"]], ["Ценовая категория?", ["Хит продаж · 299 ₾", "Средняя · 549 ₾", "Премиум · 1 199 ₾"]], ["Как получить?", ["Доставка по Батуми", "Доставка по Грузии", "Самовывоз"]]], "info": "Смартфоны от 299 ₾, наушники от 59 ₾, умные часы от 149 ₾.\nДоставка по Батуми в день заказа, по Грузии за 1–2 дня.", "faq": [["Есть гарантия?", "Да, официальная гарантия 1 год."], ["Можно вернуть товар?", "Да, в течение 14 дней, если товар не использовался."]], "lead": "Заказ"}, "en": {"tab": "Shop", "biz": "Gadget Store", "greet": "Hello! This is Gadget Store. I'll help you choose a gadget and place an order with delivery.", "btn": "Place an order", "steps": [["What are you looking for?", ["Smartphone", "Headphones", "Smartwatch", "Accessories"]], ["Price range?", ["Best seller · 299 ₾", "Mid-range · 549 ₾", "Premium · 1,199 ₾"]], ["How to receive?", ["Delivery in Batumi", "Delivery in Georgia", "Pick-up"]]], "info": "Smartphones from 299 ₾, headphones from 59 ₾, smartwatches from 149 ₾.\nSame-day delivery in Batumi, 1–2 days across Georgia.", "faq": [["Is there a warranty?", "Yes, an official 1-year warranty."], ["Can I return an item?", "Yes, within 14 days if it hasn't been used."]], "lead": "Order"}, "ka": {"tab": "მაღაზია", "biz": "Gadget Store", "greet": "გამარჯობა! ეს არის Gadget Store. დაგეხმარებით გაჯეტის არჩევაში და გავაფორმებთ შეკვეთას მიტანით.", "btn": "შეკვეთის გაფორმება", "steps": [["რას ეძებთ?", ["სმარტფონი", "ყურსასმენი", "ჭკვიანი საათი", "აქსესუარები"]], ["ფასის კატეგორია?", ["გაყიდვების ლიდერი · 299 ₾", "საშუალო · 549 ₾", "პრემიუმი · 1 199 ₾"]], ["როგორ მიიღებთ?", ["მიტანა ბათუმში", "მიტანა საქართველოში", "თავად წავიღებ"]]], "info": "სმარტფონები 299 ₾-დან, ყურსასმენები 59 ₾-დან, ჭკვიანი საათები 149 ₾-დან.\nბათუმში მიტანა შეკვეთის დღესვე, საქართველოში 1–2 დღეში.", "faq": [["არის გარანტია?", "დიახ, ოფიციალური 1 წლის გარანტია."], ["შეიძლება ნივთის დაბრუნება?", "დიახ, 14 დღის განმავლობაში, თუ ნივთი არ არის გამოყენებული."]], "lead": "შეკვეთა"}, "date": false, "times": false, "calc": false}},ICON={"salon": "<circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12\"/>", "dent": "<path d=\"M12 5.5c-1.5-1.3-3.5-2-5-1-2 1.3-1.7 4.5-1 7 .6 2.2 1 6.5 2.5 6.5s1.5-4 3.5-4 2 4 3.5 4 1.9-4.3 2.5-6.5c.7-2.5 1-5.7-1-7-1.5-1-3.5-.3-5 1z\"/>", "tour": "<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>", "apt": "<path d=\"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M2 16h20M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4\"/>", "estate": "<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9v12h14V9\"/><path d=\"M10 21v-6h4v6\"/>", "food": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7\"/>", "repair": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z\"/>", "shop": "<path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"/><path d=\"M3 6h18M16 10a4 4 0 0 1-8 0\"/>"},ORDER=Object.keys(NI);
+var qs=new URLSearchParams(location.search),ref=document.referrer||'',L=qs.get('l');
+if(!U[L]){try{L=localStorage.getItem('lang')}catch(e){}}
+if(!U[L])L=/\/ru\//.test(ref)?'ru':/\/en\//.test(ref)?'en':'ka';
+var NK=NI[qs.get('n')]?qs.get('n'):'salon',S={},wait=null,leads=0,busy=false,queue=[];
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function T(){return U[L]} function D(){return NI[NK][L]}
+function scroll(){var m=$('msgs');m.scrollTop=m.scrollHeight}
+function add(c,t){var d=document.createElement('div');d.className='m '+c;d.textContent=t;$('msgs').appendChild(d);scroll()}
+function bot(t,btns){setQ([]);var ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(ty);scroll();
+ setTimeout(function(){ty.remove();add('b',t);setQ(btns||[])},matchMedia('(prefers-reduced-motion: reduce)').matches?50:650)}
+function setQ(btns){var q=$('qr');q.innerHTML='';btns.forEach(function(b){var e=document.createElement('button');e.type='button';e.className='qb';e.textContent=b[0];e.onclick=function(){add('u',b[0]);b[1]()};q.appendChild(e)});scroll()}
+function menu(){var d=D(),t=T();return [[d.btn,flow],[t.prices,info],[t.faq,faq],[t.ask,ask]]}
+function home(){wait=null;bot(T().help,menu())}
+function start(){$('msgs').innerHTML='';S={};wait=null;var d=D();$('biz').textContent=d.biz;$('bico').innerHTML=svg(NK);bot(d.greet,menu())}
+function info(){bot(D().info,[[D().btn,flow],[T().menu,home]])}
+function faq(){bot(T().pickq,D().faq.map(function(f){return[f[0],function(){bot(f[1],[[D().btn,flow],[T().faq,faq],[T().menu,home]])}]}).concat([[T().menu,home]]))}
+function ask(){wait='q';bot(T().askq,[[T().menu,home]])}
+function flow(){S={a:[]};wait=null;step(0)}
+function step(i){var st=D().steps;if(i>=st.length)return after();
+ bot(st[i][0],st[i][1].map(function(o){return[o,function(){S.a[i]=o;step(i+1)}]}).concat(i?[[T().back,function(){step(i-1)}]]:[[T().menu,home]]))}
+function after(){var n=NI[NK];if(n.calc){var A=[30,55,85,120],R=[80,180,300],st=D().steps;
+  var a=A[st[1][1].indexOf(S.a[1])],r=R[st[2][1].indexOf(S.a[2])],v=a*r;S.est=fmt(Math.round(v*.9/100)*100)+'–'+fmt(Math.round(v*1.2/100)*100)+' ₾'}
+ if(n.date)return pickDate();if(n.times)return pickTime();askName()}
+function fmt(n){return n.toLocaleString(L==='en'?'en-US':'ru-RU').replace(/\u00a0/g,' ')}
+function pickDate(){var t=T(),b=[],loc=L==='ka'?'ka-GE':L==='en'?'en-GB':'ru-RU';for(var i=0;i<4;i++){(function(i){var d=new Date();d.setDate(d.getDate()+i);
+  var l=i===0?t.today:i===1?t.tomorrow:d.toLocaleDateString(loc,{weekday:'short',day:'numeric',month:'short'});b.push([l,function(){S.d=l;NI[NK].times?pickTime():askName()}])})(i)}
+ bot(t.when,b.concat([[t.back,function(){step(D().steps.length-1)}]]))}
+function pickTime(){var sl=NK==='food'?['12:00','14:00','17:00','19:00','21:00']:['10:00','12:00','14:00','16:00','18:00'];
+ bot(T().time,sl.map(function(s){return[s,function(){S.t=s;askName()}]}))}
+function askName(){var t=T();if(S.est){bot(t.est+': '+S.est,[]);setTimeout(function(){wait='name';bot(t.name)},900)}else{wait='name';bot(t.name)}}
+function rows(){var t=T(),st=D().steps,r=S.a.map(function(v,i){return[st[i][0].replace(/\?$/,''),v]});
+ if(S.d)r.push([t.date_l,S.d]);if(S.t)r.push([t.time_l,S.t]);if(S.est)r.push([t.est,S.est]);r.push([t.name_l,S.name]);r.push([t.phone_l,S.ph]);return r}
+function confirmIt(){var t=T();bot(t.check+'\n\n'+rows().map(function(x){return x[0]+': '+x[1]}).join('\n'),[[t.ok,done],[t.cancel,home]])}
+function done(){card(D().lead,rows(),false);bot(T().done,[[T().menu,home]])}
+function card(title,r,q){leads++;$('cnt').textContent=leads;$('t_empty').hidden=true;var c=document.createElement('article');c.className='card'+(q?' q':'');
+ var tm=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+ c.innerHTML='<header>'+esc((q?'💬 ':'🔔 ')+title)+' <small>'+tm+' · '+esc(D().biz)+'</small></header><dl>'+r.map(function(x){return'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>'}).join('')+'</dl>';
+ $('feed').prepend(c)}
+$('f').onsubmit=function(e){e.preventDefault();var v=$('in').value.trim();if(!v)return;$('in').value='';add('u',v);
+ if(wait==='name'){S.name=v;wait='ph';bot(T().phone)}
+ else if(wait==='ph'){S.ph=v;wait=null;confirmIt()}
+ else if(wait==='q'){wait=null;card(T().question,[[T().msg_l,v]],true);bot(T().qsent,[[T().menu,home]])}
+ else{var low=v.toLowerCase(),hit=null;D().faq.forEach(function(f){f[0].toLowerCase().split(/[\s,?]+/).forEach(function(w){if(w.length>3&&low.indexOf(w.slice(0,5))>=0)hit=f})});
+  if(hit)bot(hit[1],menu());else{card(T().question,[[T().msg_l,v]],true);bot(T().unknown,menu())}}};
+function svg(k){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[k]+'</svg>'}
+function texts(){var t=T();document.documentElement.lang=L;document.title=t.title;
+ ['h','sub','order','panel','panelsub','empty','send'].forEach(function(k){var e=$('t_'+k);if(e)e.textContent=t[k]});$('in').placeholder=t.ph;$('rs').textContent=t.restart;$('st').textContent=t.online;$('t_leads').textContent=t.leads;
+ $('t_order').href='https://wa.me/995557606495?text='+encodeURIComponent(t.wa+' ('+D().tab+')');
+ $('t_home').href=L==='ka'?'../':'../'+L+'/';
+ document.querySelectorAll('.lg button').forEach(function(b){b.classList.toggle('on',b.dataset.l===L)});
+ var tb=$('tabs');tb.innerHTML='';ORDER.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('aria-pressed',k===NK);b.innerHTML=svg(k)+esc(NI[k][L].tab);
+  b.onclick=function(){NK=k;history.replaceState(null,'','?n='+k+'&l='+L);texts();start()};tb.appendChild(b)});var act=tb.querySelector('[aria-pressed=true]');if(act)tb.scrollLeft=act.offsetLeft-tb.clientWidth/2+act.offsetWidth/2}
+document.querySelectorAll('.lg button').forEach(function(b){b.onclick=function(){L=b.dataset.l;try{localStorage.setItem('lang',L)}catch(e){}history.replaceState(null,'','?n='+NK+'&l='+L);texts();start()}});
+$('rs').onclick=start;
+texts();start();
 </script>
 </body>
 </html>
