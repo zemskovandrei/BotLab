@@ -8,7 +8,7 @@
 <meta property="og:title" content="Botumi — ჩატბოტები ბიზნესისთვის ბათუმში">
 <meta property="og:description" content="ჩატბოტები WhatsApp-ის, Telegram-ის, Instagram-ისა და საიტისთვის ბათუმში. პასუხობენ მომხმარებლებს 24/7 ქართულად, ინგლისურად და რუსულად, იღებენ ჯავშნებსა და განაცხადებს.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0d1120">
 <link rel="alternate" hreflang="ka" href="https://botumi.arrive.com.ge/"><link rel="alternate" hreflang="ru" href="https://botumi.arrive.com.ge/ru/"><link rel="alternate" hreflang="en" href="https://botumi.arrive.com.ge/en/"><link rel="canonical" href="https://botumi.arrive.com.ge/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='10' fill='%233d5afe'/%3E%3Cpath d='M9 12h16v9H15l-4 4v-4H9z' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,6 +198,47 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes gone{to{opacity:0;height:0;padding:0;margin:-3px 0}}
 @keyframes dot{50%{transform:translateY(-3px);opacity:.4}}
+/* ===== dark neon theme ===== */
+:root{color-scheme:dark;--ink:#eef1ff;--mute:#a9b1cc;--line:rgba(255,255,255,.12);--pale:rgba(255,255,255,.04);--a:#7f93ff;--glass:rgba(255,255,255,.055)}
+body{background:radial-gradient(900px 700px at 85% -5%,rgba(61,90,254,.35),transparent 60%),radial-gradient(800px 700px at -10% 35%,rgba(34,195,243,.14),transparent 60%),radial-gradient(900px 800px at 100% 75%,rgba(124,77,255,.16),transparent 60%),#0d1120;background-attachment:fixed}
+.hd{background:rgba(13,17,32,.72);border-bottom-color:var(--line)}
+.logo,.links a{color:var(--ink)}
+.btn{box-shadow:0 12px 34px -10px rgba(47,139,255,.75)}
+.btn2{color:var(--ink);background:var(--glass);border-color:rgba(127,147,255,.5)}
+.btn2:hover{border-color:#a9b8ff;color:#fff}
+.chip{background:rgba(61,90,254,.14);border-color:rgba(127,147,255,.45)}
+.chip svg{color:#7fd8ff}
+h1 em,h2 em{background:linear-gradient(95deg,#8b9bff,#22c3f3);-webkit-background-clip:text;background-clip:text}
+.lede,.feats,.note,details p,.cform .t p{color:#c4cae0}
+.hero::before{background:radial-gradient(circle,rgba(34,195,243,.25),rgba(61,90,254,.18) 45%,transparent 70%)}
+.handw,.hand{mix-blend-mode:normal}
+.hand{filter:drop-shadow(0 0 40px rgba(61,90,254,.3));-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%),linear-gradient(90deg,#000 80%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 78%,transparent 99%),linear-gradient(90deg,#000 80%,transparent 99%);mask-composite:intersect}
+.stage .scr{color:#12162a}
+.stage .scr .who{color:#566079}
+.chans span{background:var(--glass);border-color:rgba(127,147,255,.35);color:#cdd6ff;box-shadow:none}
+.pale{background:rgba(255,255,255,.025);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.card,.st,.wk,details,.p{background:var(--glass);border-color:var(--line);backdrop-filter:blur(14px)}
+.card:hover,.wk:hover,.p:hover{border-color:rgba(127,147,255,.6);box-shadow:0 24px 60px -28px rgba(47,139,255,.55)}
+.ic{background:rgba(255,255,255,.06);border-color:var(--line);color:#8fd9ff}
+.wk{color:var(--ink)}
+.wk .go{color:#8fd9ff}
+.p.hot{background:linear-gradient(#151a31,#151a31) padding-box,var(--grad) border-box;box-shadow:0 30px 70px -30px rgba(47,139,255,.6)}
+.p li{border-bottom-color:var(--line)}
+.p li::before{border-color:#22c3f3}
+details[open]{border-color:rgba(127,147,255,.6)}
+summary::before{color:var(--ink)}
+details[open] summary,details[open] summary::before{color:#8fd9ff}
+.bul span{background:var(--glass);border-color:var(--line)}
+form{background:linear-gradient(#141932,#141932) padding-box,var(--grad) border-box;box-shadow:0 40px 90px -40px rgba(47,139,255,.55)}
+input,textarea{background:rgba(10,13,26,.6);border-color:rgba(255,255,255,.16);color:#fff}
+input::placeholder,textarea::placeholder{color:#7d86a6}
+input:focus,textarea:focus{background:rgba(10,13,26,.8);outline-color:#7f93ff}
+footer{border-top-color:var(--line)}
+.fab small{background:rgba(255,255,255,.1);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.bot{filter:drop-shadow(0 30px 30px rgba(0,0,0,.5)) drop-shadow(0 0 30px rgba(61,90,254,.18))}
+.faqimg{box-shadow:0 30px 70px -30px rgba(0,0,0,.7);border:1px solid var(--line)}
+.langs a{color:var(--ink)}.langs a[aria-current]{color:#8fd9ff}
+
 @media(max-width:1060px){.pkw{grid-template-columns:1fr}.pk{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.bw{max-width:260px;justify-self:center}.cform .cimg{display:none}.cform{grid-template-columns:1fr 1fr}.links>a{display:none}.hero{grid-template-columns:1fr}}
 @media(max-width:760px){.acts .btn2{display:none}.hd .btn{padding:0 18px}.handw{margin-right:0}.chans{align-self:center;margin-right:0}.chans{margin-left:0;width:auto}
 .faqw,.cform{grid-template-columns:1fr}.faqimg{display:none}form{padding:30px 22px}section.s,.pale .w{padding-top:64px}.pale .w{padding-bottom:64px}.fab small{display:none}.fab span{padding:10px;font-size:0;gap:0}}
