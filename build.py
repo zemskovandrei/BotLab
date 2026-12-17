@@ -213,6 +213,12 @@ STEP_ICONS = [_I('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2
  _I('<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>')]
 ROCKET = STEP_ICONS[3]
 
+# AI-картинки (Higgsfield), можно заменить на свои файлы в site/img/
+IMG_R1 = "https://d8j0ntlcm91z4.cloudfront.net/user_3NBMPEaepTWDbKH4MMpIXl6kP6r/hf_20261217_191919_03c6653e-5577-4636-b017-9bdf687f9bd1.1fdfe8c9b89ea186231d8b25a5bb75b242c9ccdc78e6b01f5a4742ee40c1271e.png"
+IMG_R2 = "https://d8j0ntlcm91z4.cloudfront.net/user_3NBMPEaepTWDbKH4MMpIXl6kP6r/hf_20261217_191842_addedc60-83d7-4c69-88d4-e976c72adfaf.png"
+IMG_R3 = "https://d8j0ntlcm91z4.cloudfront.net/user_3NBMPEaepTWDbKH4MMpIXl6kP6r/hf_20261217_192200_96126a15-b6e6-4353-8ee1-f0725c68c252.8f8385c22a239989f9e8c196710a7182763985a4d4064e2c76158ee2cc0d16b3.png"
+IMG_R4 = "https://d8j0ntlcm91z4.cloudfront.net/user_3NBMPEaepTWDbKH4MMpIXl6kP6r/hf_20261217_192658_d1234525-aba7-4397-8ab6-73234754e3f2.png"
+
 CSS = """
 :root{color-scheme:light;--ink:#12162a;--mute:#566079;--line:#e4e8f2;--pale:#f5f8ff;--a:#3d5afe;--a2:#22c3f3;--hot:#ff6f59;
 --grad:linear-gradient(95deg,#4a5cff 0%,#2f8bff 55%,#22c3f3 100%);--r:28px}
@@ -250,7 +256,12 @@ h1 em,h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:tex
 .btns{display:flex;flex-wrap:wrap;gap:14px}
 .feats{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px;font-size:18px;color:#2b3247}
 .feats span+span::before{content:"✦";color:var(--a2);margin-right:18px;font-size:14px}
-.stage{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
+.hand{width:100%;max-width:620px;height:auto;mix-blend-mode:multiply;margin-right:-60px;animation:float 6s ease-in-out infinite}
+.stage .scr{position:absolute;left:-50px;top:10%;width:280px;min-height:0;padding:18px 16px;border-radius:24px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border:1px solid #dfe5ff;box-shadow:0 30px 60px -30px rgba(18,22,42,.45)}
+.stage .scr::before{display:none}
+.chans{position:relative;z-index:4;display:flex;gap:8px;justify-content:center;align-self:flex-end;margin-right:-60px}
+
 .stage .robot{position:absolute;width:270px;left:-70px;bottom:40px;z-index:3;animation:float 4.5s ease-in-out infinite;filter:drop-shadow(0 30px 30px rgba(27,58,107,.25))}
 .robot .wave{transform-box:fill-box;transform-origin:0% 100%;animation:wave 2.4s ease-in-out infinite}
 .robot .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5s infinite}
@@ -268,7 +279,7 @@ h1 em,h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:tex
 .typing i{width:6px;height:6px;border-radius:50%;background:var(--a);animation:dot 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 .scr .typing{animation:pop .3s forwards,gone .2s forwards;animation-delay:var(--d),var(--e)}
-.chans{position:relative;z-index:4;display:flex;gap:8px;justify-content:center;margin-left:190px;width:360px}
+
 .chans span{background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border:1px solid #d6dcff;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:600;color:var(--a);box-shadow:0 10px 24px -14px rgba(61,90,254,.6)}
 /* sections */
 section.s{padding-top:96px;padding-bottom:24px}
@@ -303,6 +314,8 @@ h2{margin:0 0 14px;font-size:clamp(32px,4vw,56px);line-height:1.08;font-weight:6
 .st p{margin:0;color:var(--mute);font-size:16px}
 .st:last-child .ic{position:relative}
 .st:last-child .ic::after{content:"✓";position:absolute;top:-6px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--hot);color:#fff;font-size:14px;display:grid;place-items:center}
+.pkw{display:grid;grid-template-columns:1fr 260px;gap:20px;align-items:end}
+.pimg{width:100%;height:auto;mix-blend-mode:multiply;margin-bottom:-40px}
 .pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;align-items:stretch}
 .p{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s}
 .p:hover{transform:translateY(-5px);box-shadow:0 28px 60px -30px rgba(61,90,254,.45)}
@@ -317,7 +330,7 @@ h2{margin:0 0 14px;font-size:clamp(32px,4vw,56px);line-height:1.08;font-weight:6
 .p .btn{margin-top:auto}
 .note{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 32px;font-size:16px;color:#2b3247}
 .faqw{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
-.faqw .robot{width:100%;max-width:300px;margin-top:30px;filter:drop-shadow(0 30px 30px rgba(27,58,107,.2));animation:float 5s ease-in-out infinite}
+.faqimg{width:100%;max-width:340px;height:auto;border-radius:28px;margin-top:40px;display:block}
 details{background:#fafbff;border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:14px;transition:border-color .2s}
 details[open]{border-color:#c9d2ff}
 summary{font-weight:600;font-size:19px;cursor:pointer;list-style:none;display:flex;gap:14px;align-items:baseline}
@@ -325,7 +338,8 @@ summary::-webkit-details-marker{display:none}
 summary::before{content:"▶";font-size:13px;transition:transform .2s;color:var(--ink)}
 details[open] summary{color:var(--a)}details[open] summary::before{transform:rotate(90deg);color:var(--a)}
 details p{margin:12px 0 0 27px;color:#2b3247}
-.cform{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.cform{display:grid;grid-template-columns:1fr .8fr 1.1fr;gap:32px;align-items:center}
+.cimg{width:100%;height:auto;mix-blend-mode:multiply;animation:float 6s ease-in-out infinite}
 .cform .t p{font-size:18px;color:#2b3247;max-width:480px}
 .bul{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:28px}
 .bul span{background:var(--pale);border:1px solid var(--line);border-radius:999px;padding:14px 22px;font-weight:500}
@@ -353,9 +367,9 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes gone{to{opacity:0;height:0;padding:0;margin:-3px 0}}
 @keyframes dot{50%{transform:translateY(-3px);opacity:.4}}
-@media(max-width:1060px){.links>a{display:none}.hero{grid-template-columns:1fr}}
-@media(max-width:760px){.acts .btn2{display:none}.hd .btn{padding:0 18px}.phone{margin-left:70px;width:250px}.scr{min-height:440px}.stage .robot{width:170px;left:-30px;bottom:60px}.chans{margin-left:0;width:auto}
-.faqw,.cform{grid-template-columns:1fr}.faqw .robot{display:none}form{padding:30px 22px}section.s,.pale .w{padding-top:64px}.pale .w{padding-bottom:64px}.fab small{display:none}.fab span{padding:10px;font-size:0;gap:0}}
+@media(max-width:1060px){.pkw{grid-template-columns:1fr}.pimg,.cimg{display:none}.cform{grid-template-columns:1fr 1fr}.links>a{display:none}.hero{grid-template-columns:1fr}}
+@media(max-width:760px){.acts .btn2{display:none}.hd .btn{padding:0 18px}.hand{display:none}.stage .scr{position:static;width:100%;max-width:360px}.chans{align-self:center;margin-right:0}.chans{margin-left:0;width:auto}
+.faqw,.cform{grid-template-columns:1fr}.faqimg{display:none}form{padding:30px 22px}section.s,.pale .w{padding-top:64px}.pale .w{padding-bottom:64px}.fab small{display:none}.fab span{padding:10px;font-size:0;gap:0}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.scr>div,.scr>p{opacity:1}.scr .typing{display:none}.js .rv{opacity:1;transform:none}}
 """
 
@@ -439,19 +453,20 @@ def page(k):
 <div class="feats">{feats}</div>
 </div>
 <div class="stage">
-<svg class="robot" viewBox="130 50 500 630" aria-hidden="true">{ROBOT}</svg>
-<div class="phone"><div class="scr">{msgs}</div></div>
+<img class="hand" src="{IMG_R1}" alt="" width="1100" height="1100" fetchpriority="high">
+<div class="scr">{msgs}</div>
 <div class="chans">{chans}</div>
 </div>
 </header>
 <section id="niches" class="w s"><h2>{e(d['niches_h'])}</h2><p class="sub">{e(d['niches_p'])}</p><div class="grid">{niches}</div></section>
 <section id="work" class="w s"><h2 style="margin-bottom:36px">{e(wh)}</h2><div class="work">{work}</div></section>
 <section id="how" class="w s"><h2 class="ctr" style="margin-bottom:44px">{e(u['how_h'][0])} <em>{e(u['how_h'][1])}</em></h2><div class="steps">{steps}</div></section>
-<section id="prices" class="pale" style="margin-top:96px"><div class="w"><h2 class="ctr">{e(u['prices_h'][0])} <em>{e(u['prices_h'][1])}</em></h2><p class="sub ctr">{e(d['prices_p'])}</p><div class="pk">{packs}</div>
+<section id="prices" class="pale" style="margin-top:96px"><div class="w"><h2 class="ctr">{e(u['prices_h'][0])} <em>{e(u['prices_h'][1])}</em></h2><p class="sub ctr">{e(d['prices_p'])}</p><div class="pkw"><div class="pk">{packs}</div><img class="pimg" src="{IMG_R2}" alt="" width="800" height="800" loading="lazy"></div>
 <div class="note"><div><b>{e(d['support'][0])}</b> {e(d['support'][1])}</div><div>{e(d['ainote'])}</div></div></div></section>
-<section id="faq" class="w s"><div class="faqw"><div><h2>{e(u['faq_h'][0])}<br>{e(u['faq_h'][1])}</h2><svg class="robot" viewBox="130 50 500 630" aria-hidden="true">{ROBOT}</svg></div><div>{faq}</div></div></section>
+<section id="faq" class="w s"><div class="faqw"><div><h2>{e(u['faq_h'][0])}<br>{e(u['faq_h'][1])}</h2><img class="faqimg" src="{IMG_R3}" alt="" width="800" height="800" loading="lazy"></div><div>{faq}</div></div></section>
 <section id="contact" class="w s"><div class="cform">
 <div class="t"><h2><em>{e(u['form_h'][0])}</em><br>{e(u['form_h'][1])}</h2><p>{e(u['form_p'])}</p><div class="bul">{bul}</div></div>
+<img class="cimg" src="{IMG_R4}" alt="" width="900" height="900" loading="lazy">
 <form id="cf"><label for="fn">{e(u['f_name'])} *</label><input id="fn" name="n" required placeholder="{e(u['f_name_ph'])}" autocomplete="name">
 <label for="fb">{e(u['f_biz'])} *</label><input id="fb" name="b" required placeholder="{e(u['f_biz_ph'])}">
 <label for="fm">{e(u['f_msg'])}</label><textarea id="fm" name="m" placeholder="{e(u['f_msg_ph'])}"></textarea>
