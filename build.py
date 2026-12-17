@@ -320,23 +320,32 @@ h2{margin:0 0 14px;font-size:clamp(32px,4vw,56px);line-height:1.08;font-weight:6
 .st:last-child .ic{position:relative}
 .st:last-child .ic::after{content:"✓";position:absolute;top:-6px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--hot);color:#fff;font-size:14px;display:grid;place-items:center}
 .pkw{display:grid;grid-template-columns:1fr 230px;gap:20px;align-items:end}
-.live{position:relative;transform-origin:50% 95%;mix-blend-mode:multiply}
-.live img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
-.live i,.live b{position:absolute;display:block;pointer-events:none}
-.wave{margin-bottom:-40px;animation:sway 5s ease-in-out infinite}
-.lid{width:11.5%;height:13%;border-radius:50%;background:#0b1633;transform:scaleY(0);transform-origin:50% 0;animation:blink2 4.6s infinite}
+.bot{position:relative;aspect-ratio:1;filter:drop-shadow(0 26px 22px rgba(27,58,107,.18))}
+.bot img,.bot>div,.rol>div{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bot img{object-fit:contain}
+.bot i,.bot b{position:absolute;display:block;pointer-events:none}
+.bw{margin-bottom:-30px;animation:bob 3.2s ease-in-out infinite}
+.hd2{transform-origin:52% 51%;animation:tilt 5s ease-in-out infinite}
+.arm{transform-origin:36% 55%;animation:wave2 2.6s ease-in-out infinite}
+.lid{width:11.5%;height:13%;border-radius:50%;background:#0b1633;transform:scaleY(0);transform-origin:50% 0;animation:blink2 4.2s infinite}
 .lid.l{left:34%;top:25.5%}.lid.r{left:52%;top:27.8%}
 .glow{border-radius:50%;background:radial-gradient(circle,rgba(94,231,255,.95),rgba(94,231,255,0) 70%);mix-blend-mode:screen;animation:pulse2 2.4s ease-in-out infinite}
 .g1{left:40%;top:54%;width:10%;height:10%}
 .g2{left:66%;top:52%;width:16%;height:16%;animation-delay:.8s}
-.cimg{animation:float 6s ease-in-out infinite;mix-blend-mode:normal;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(27,58,107,.45)}.cimg img{mix-blend-mode:normal;animation:roll 6s ease-in-out infinite}
-.wave img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent),linear-gradient(180deg,transparent,#000 9%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent),linear-gradient(180deg,transparent,#000 9%);mask-composite:intersect}
-.g3{left:32.5%;top:53.5%;width:9%;height:9%}
-.orbit{left:49%;top:36%;width:44%;height:18%;border:2px solid rgba(94,231,255,.7);border-radius:50%;transform:rotate(-14deg);animation:orb 3s linear infinite}
+.rol{position:absolute;inset:0;animation:roll 5s ease-in-out infinite}
+.hd4{transform-origin:31.7% 53%;animation:tilt 4s ease-in-out infinite}
+.lid4{width:9.5%;height:6.5%;border-radius:50%;background:#0d1d3c;transform:scaleY(0);transform-origin:50% 0;animation:blink2 3.6s infinite}
+.lid4.l{left:27%;top:39.5%}.lid4.r{left:38%;top:38.3%}
+.g3{left:32.3%;top:53.6%;width:9%;height:9%}
+.ph4{animation:phf 3.4s ease-in-out infinite;transform-origin:72% 45%}
 .bub{width:7%;height:4.5%;border-radius:10px 10px 10px 3px;background:linear-gradient(95deg,#4a5cff,#22c3f3);opacity:0;animation:bub 4.5s ease-in infinite}
-.b1{left:84%;top:40%}.b2{left:88%;top:52%;animation-delay:1.5s;background:#fff;border:1px solid #cfe0ff}.b3{left:80%;top:62%;animation-delay:3s}
+.b1{left:86%;top:30%}.b2{left:89%;top:44%;animation-delay:1.5s;background:#fff;border:1px solid #cfe0ff}.b3{left:84%;top:58%;animation-delay:3s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes wave2{0%,100%{transform:rotate(0)}15%{transform:rotate(-16deg)}30%{transform:rotate(6deg)}45%{transform:rotate(-14deg)}60%{transform:rotate(4deg)}75%{transform:rotate(0)}}
+@keyframes phf{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(2deg)}}
 @keyframes sway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-8px)}}
-@keyframes roll{0%,100%{transform:scale(1.08) translateX(-10px)}50%{transform:scale(1.08) translateX(10px)}}
+@keyframes roll{0%,100%{transform:translateX(-12px)}50%{transform:translateX(12px)}}
 @keyframes blink2{0%,90%,100%{transform:scaleY(0)}94%{transform:scaleY(1)}}
 @keyframes pulse2{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
 @keyframes orb{from{transform:rotate(-14deg) scale(1)}50%{transform:rotate(-8deg) scale(1.06)}to{transform:rotate(-14deg) scale(1)}}
@@ -392,7 +401,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes gone{to{opacity:0;height:0;padding:0;margin:-3px 0}}
 @keyframes dot{50%{transform:translateY(-3px);opacity:.4}}
-@media(max-width:1060px){.pkw{grid-template-columns:1fr}.pk{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.wave{max-width:260px;justify-self:center}.cform .cimg{display:none}.cform{grid-template-columns:1fr 1fr}.links>a{display:none}.hero{grid-template-columns:1fr}}
+@media(max-width:1060px){.pkw{grid-template-columns:1fr}.pk{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.bw{max-width:260px;justify-self:center}.cform .cimg{display:none}.cform{grid-template-columns:1fr 1fr}.links>a{display:none}.hero{grid-template-columns:1fr}}
 @media(max-width:760px){.acts .btn2{display:none}.hd .btn{padding:0 18px}.handw{margin-right:0}.chans{align-self:center;margin-right:0}.chans{margin-left:0;width:auto}
 .faqw,.cform{grid-template-columns:1fr}.faqimg{display:none}form{padding:30px 22px}section.s,.pale .w{padding-top:64px}.pale .w{padding-bottom:64px}.fab small{display:none}.fab span{padding:10px;font-size:0;gap:0}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.scr>div,.scr>p{opacity:1}.scr .typing{display:none}.js .rv{opacity:1;transform:none}}
@@ -485,12 +494,12 @@ def page(k):
 <section id="niches" class="w s"><h2>{e(d['niches_h'])}</h2><p class="sub">{e(d['niches_p'])}</p><div class="grid">{niches}</div></section>
 <section id="work" class="w s"><h2 style="margin-bottom:36px">{e(wh)}</h2><div class="work">{work}</div></section>
 <section id="how" class="w s"><h2 class="ctr" style="margin-bottom:44px">{e(u['how_h'][0])} <em>{e(u['how_h'][1])}</em></h2><div class="steps">{steps}</div></section>
-<section id="prices" class="pale" style="margin-top:96px"><div class="w"><h2 class="ctr">{e(u['prices_h'][0])} <em>{e(u['prices_h'][1])}</em></h2><p class="sub ctr">{e(d['prices_p'])}</p><div class="pkw"><div class="pk">{packs}</div><div class="live wave"><img src="{up}{IMG_R2}" alt="" width="560" height="560" loading="lazy"><i class="lid l"></i><i class="lid r"></i><i class="glow g1"></i><i class="glow g2"></i></div></div>
+<section id="prices" class="pale" style="margin-top:96px"><div class="w"><h2 class="ctr">{e(u['prices_h'][0])} <em>{e(u['prices_h'][1])}</em></h2><p class="sub ctr">{e(d['prices_p'])}</p><div class="pkw"><div class="pk">{packs}</div><div class="bot bw"><img src="{up}img/wave-body.webp" alt="" width="560" height="560" loading="lazy"><div class="hd2"><img src="{up}img/wave-head.webp" alt="" loading="lazy"><i class="lid l"></i><i class="lid r"></i></div><img class="arm" src="{up}img/wave-arm.webp" alt="" loading="lazy"><i class="glow g1"></i><i class="glow g2"></i></div></div>
 <div class="note"><div><b>{e(d['support'][0])}</b> {e(d['support'][1])}</div><div>{e(d['ainote'])}</div></div></div></section>
 <section id="faq" class="w s"><div class="faqw"><div><h2>{e(u['faq_h'][0])}<br>{e(u['faq_h'][1])}</h2><div class="faqimg"><img src="{up}{IMG_R3}" alt="" width="520" height="520" loading="lazy"></div></div><div>{faq}</div></div></section>
 <section id="contact" class="w s"><div class="cform">
 <div class="t"><h2><em>{e(u['form_h'][0])}</em><br>{e(u['form_h'][1])}</h2><p>{e(u['form_p'])}</p><div class="bul">{bul}</div></div>
-<div class="live cimg"><img src="{up}{IMG_R4}" alt="" width="600" height="600" loading="lazy"><i class="glow g3"></i><i class="orbit"></i><b class="bub b1"></b><b class="bub b2"></b><b class="bub b3"></b></div>
+<div class="bot b4 cimg"><div class="rol"><img src="{up}img/wheels-body.webp" alt="" width="600" height="600" loading="lazy"><div class="hd4"><img src="{up}img/wheels-head.webp" alt="" loading="lazy"><i class="lid4 l"></i><i class="lid4 r"></i></div><i class="glow g3"></i></div><div class="ph4"><img src="{up}img/wheels-phone.webp" alt="" loading="lazy"><b class="bub b1"></b><b class="bub b2"></b><b class="bub b3"></b></div></div>
 <form id="cf"><label for="fn">{e(u['f_name'])} *</label><input id="fn" name="n" required placeholder="{e(u['f_name_ph'])}" autocomplete="name">
 <label for="fb">{e(u['f_biz'])} *</label><input id="fb" name="b" required placeholder="{e(u['f_biz_ph'])}">
 <label for="fm">{e(u['f_msg'])}</label><textarea id="fm" name="m" placeholder="{e(u['f_msg_ph'])}"></textarea>
