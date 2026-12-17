@@ -104,7 +104,7 @@ function render(){
     var lines=[B.intro];B.qs.forEach(function(q){if(ans[q[0]])lines.push(q[1].replace(/^\S+\s/,'')+' '+ans[q[0]].map(clean).join(', '))});
     if(plan)lines.push(B.pre+': '+plan);
     lines.push(B.plan_l+': '+p[0]+' ('+p[1]+')'+(site?' '+B.site_add:''));lines.push(B.name_l+': '+ans.n);lines.push(B.phone_l+': '+ans.p);
-    var url='https://wa.me/'+B.wa+'?text='+encodeURIComponent(lines.join('\n'));
+    var txt=encodeURIComponent(lines.join('\n')),mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);var url=mob?'https://wa.me/'+B.wa+'?text='+txt:'https://web.whatsapp.com/send?phone='+B.wa+'&text='+txt;
     body.innerHTML='<div class="res"><h2>'+B.res_h+'</h2><div class="plan"><span>'+p[0]+'</span> · '+p[1]+'</div>'+(site?'<p>'+B.site_add+'</p>':'')+
       '<ul>'+p[3].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p>'+B.res_note+'</p>'+
       '<a class="go" target="_blank" rel="noopener" href="'+url+'">'+B.send+'</a><a class="tgl" target="_blank" rel="noopener" href="https://t.me/'+B.tg_user+'">'+B.tg+' @'+B.tg_user+'</a></div>';

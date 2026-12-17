@@ -402,7 +402,7 @@ def page(k):
     h1 = e(d['h1']).replace('24/7', '<em>24/7</em>')
     js_form = ("document.getElementById('cf').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,L=" + json.dumps(list(u["f_l"]), ensure_ascii=False)
                + ",t=" + json.dumps(u["f_intro"], ensure_ascii=False)
-               + "+'\\n'+L[0]+': '+f.n.value+'\\n'+L[1]+': '+f.b.value+(f.m.value?'\\n'+L[2]+': '+f.m.value:'');window.open('" + wal + "?text='+encodeURIComponent(t),'_blank')});")
+               + "+'\\n'+L[0]+': '+f.n.value+'\\n'+L[1]+': '+f.b.value+(f.m.value?'\\n'+L[2]+': '+f.m.value:'');window.open((/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)?'" + wal + "?text=':'https://web.whatsapp.com/send?phone=" + WA + "&text=')+encodeURIComponent(t),'_blank')});")
     return f"""<!DOCTYPE html>
 <html lang="{d['lang']}">
 <head>
