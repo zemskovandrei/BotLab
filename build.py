@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Генерирует сайт Botumi на трёх языках: site/index.html (ka, основной), site/ru/, site/en/."""
 import html, os, json
+from brief import brief_page
 
 DEMO = "/demo/"
 TG = "zemskovandrei"   # ник Telegram без @
@@ -388,7 +389,7 @@ def page(k):
                   + (f'<span class="badge">{e(d["badge"])}</span>' if hot else '')
                   + f'</div><div class="pr">{e(pr)}</div><div class="tm">{e(tm)}</div><ul>'
                   + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
-                  + f'<a class="btn" href="{wal}?text={quote(u["pick_msg"].format(n))}" target="_blank" rel="noopener">{e(u["pick"])}</a></div>')
+                  + f'<a class="btn" href="brief/?plan={quote(n)}">{e(u["pick"])}</a></div>')
     faq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in d["faq"])
     n = d["nav"]
     feats = "".join(f"<span>{e(x)}</span>" for x in u["feats"])
@@ -426,7 +427,7 @@ def page(k):
 <div class="hd"><div class="w"><nav>
 <a class="logo" href="#top"><svg class="rb" viewBox="160 70 400 400" aria-hidden="true">{ROBOT}</svg>Botumi</a>
 <div class="links"><a href="#niches">{e(n[0])}</a><a href="#how">{e(n[1])}</a><a href="#prices">{e(n[2])}</a><a href="#faq">{e(n[3])}</a><div class="langs">{langs}</div></div>
-<div class="acts"><a class="btn2" href="{up}demo/">{e(u['demo_btn'])}</a><a class="btn" href="#contact">{e(u['start'])}</a></div>
+<div class="acts"><a class="btn2" href="{up}demo/">{e(u['demo_btn'])}</a><a class="btn" href="brief/">{e(u['start'])}</a></div>
 </nav></div></div>
 <main>
 <header id="top" class="w hero">
@@ -458,7 +459,7 @@ def page(k):
 </div></section>
 </main>
 <footer><div class="w"><div>{e(d['foot'][0])}</div><div>{e(d['foot'][1])}</div></div></footer>
-<a class="fab" href="{wal}" target="_blank" rel="noopener" aria-label="{e(u['fab'])} — WhatsApp"><small>{e(u['fab_tag'])}</small><span><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg></i>{e(u['fab'])}</span></a>
+<a class="fab" href="brief/" aria-label="{e(u['fab'])}"><small>{e(u['fab_tag'])}</small><span><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg></i>{e(u['fab'])}</span></a>
 <script>{js_form}
 var io=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add("in");io.unobserve(x.target)}}}})}},{{threshold:.12}});document.querySelectorAll(".rv").forEach(function(el){{io.observe(el)}});</script>
 </body>
@@ -471,3 +472,8 @@ for k in ORDER:
     with open(p, "w", encoding="utf-8") as f:
         f.write(page(k))
     print("wrote", p)
+    bp = os.path.join(os.path.dirname(p), "brief", "index.html")
+    os.makedirs(os.path.dirname(bp), exist_ok=True)
+    with open(bp, "w", encoding="utf-8") as f:
+        f.write(brief_page(k, T, ROBOT, WA, TG, "../", e))
+    print("wrote", bp)
