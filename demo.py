@@ -143,9 +143,9 @@ def make_demo(ROBOT, WA):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Botumi demo</title>
+<title>{UI["ka"]["title"]}</title><link rel="canonical" href="https://botumi.arrive.com.ge/demo/"><meta property="og:image" content="https://botumi.arrive.com.ge/og.jpg"><meta property="og:title" content="{UI["ka"]["title"]}"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Demo chatbots for salons, clinics, tours, apartments, real estate, restaurants, renovation and shops — Botumi, Batumi.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='10' fill='%233d5afe'/%3E%3Cpath d='M9 12h16v9H15l-4 4v-4H9z' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;600;700&family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
 <script>try{{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}}catch(e){{}}</script>
@@ -156,7 +156,7 @@ def make_demo(ROBOT, WA):
 <header><a class="logo" id="t_home" href="../"><svg viewBox="160 70 400 400" aria-hidden="true">{ROBOT}</svg>Botumi</a>
 <div class="hr"><div class="lg"><button type="button" data-l="ka">GE</button><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button></div>
 <a class="btn" id="t_order" target="_blank" rel="noopener" href="https://wa.me/{WA}"></a></div></header>
-<h1 id="t_h"></h1><p class="sub" id="t_sub"></p>
+<h1 id="t_h">{UI["ka"]["h"]}</h1><p class="sub" id="t_sub">{UI["ka"]["sub"]}</p>
 <div class="tabs" id="tabs"></div>
 <div class="grid">
 <section class="chat" aria-label="Chat"><div class="ch"><div class="av" id="bico"></div><div><b id="biz"></b><span id="st"></span></div><button type="button" id="rs"></button></div>

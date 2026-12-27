@@ -9,12 +9,13 @@ TG = "zemskovandrei"   # ник Telegram без @
 WA = "995557606495"   # номер WhatsApp цифрами; пусто = без ссылки на WhatsApp
 WA_USER = "zemskovandrei205"   # имя пользователя WhatsApp, показывается без @
 SITE = "https://botumi.arrive.com.ge/"
+OGL = {"ka": "ka_GE", "ru": "ru_RU", "en": "en_US"}
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 
 T = {
 "ru": dict(
  path="ru/index.html", lang="ru", name="RU",
- title="Botumi — чат-боты для бизнеса в Батуми",
+ title="Чат-боты для бизнеса в Батуми: WhatsApp, Telegram, Instagram | Botumi",
  desc="Чат-боты для WhatsApp, Telegram, Instagram и сайта в Батуми. Отвечают клиентам 24/7 на русском, английском и грузинском, принимают записи и заявки.",
  nav=["Для кого","Как работаем","Цены","Вопросы","Обсудить бота"],
  label="Батуми · Аджария · вся Грузия",
@@ -58,7 +59,7 @@ T = {
 ),
 "en": dict(
  path="en/index.html", lang="en", name="EN",
- title="Botumi — chatbots for businesses in Batumi",
+ title="Chatbots for businesses in Batumi: WhatsApp, Telegram, Instagram | Botumi",
  desc="Chatbots for WhatsApp, Telegram, Instagram and websites in Batumi. They answer customers 24/7 in Georgian, English and Russian and take bookings and leads.",
  nav=["Who it's for","How we work","Prices","FAQ","Discuss a bot"],
  label="Batumi · Adjara · all of Georgia",
@@ -102,8 +103,8 @@ T = {
 ),
 "ka": dict(
  path="index.html", lang="ka", name="KA",
- title="Botumi — ჩატბოტები ბიზნესისთვის ბათუმში",
- desc="ჩატბოტები WhatsApp-ის, Telegram-ის, Instagram-ისა და საიტისთვის ბათუმში. პასუხობენ მომხმარებლებს 24/7 ქართულად, ინგლისურად და რუსულად, იღებენ ჯავშნებსა და განაცხადებს.",
+ title="ჩატბოტები ბიზნესისთვის ბათუმში: WhatsApp, Telegram, Instagram | Botumi",
+ desc="ჩატბოტები WhatsApp-ის, Telegram-ის, Instagram-ისა და საიტისთვის ბათუმში. პასუხობენ 24/7 ქართულად, რუსულად და ინგლისურად, იღებენ ჯავშნებს.",
  nav=["ვისთვის","როგორ ვმუშაობთ","ფასები","კითხვები","ბოტის განხილვა"],
  label="ბათუმი · აჭარა · მთელი საქართველო",
  h1="ჩატბოტები ბათუმის ბიზნესისთვის, რომლებიც პასუხობენ მომხმარებლებს და მოაქვთ განაცხადები 24/7",
@@ -460,7 +461,7 @@ def page(k):
     href = {o: (up + T[o]["path"].replace("index.html", "")) or "./" for o in ORDER}
     absu = {o: SITE + T[o]["path"].replace("index.html", "") for o in ORDER}
     langs = "".join(f'<a href="{href[o]}" lang="{T[o]["lang"]}" hreflang="{T[o]["lang"]}"' + (' aria-current="page"' if o == k else '') + f'>{T[o]["name"]}</a>' for o in ORDER)
-    alt = "".join(f'<link rel="alternate" hreflang="{T[o]["lang"]}" href="{absu[o]}">' for o in ORDER) + f'<link rel="canonical" href="{absu[k]}">'
+    alt = "".join(f'<link rel="alternate" hreflang="{T[o]["lang"]}" href="{absu[o]}">' for o in ORDER) + f'<link rel="alternate" hreflang="x-default" href="{absu["ka"]}"><link rel="canonical" href="{absu[k]}">'
     wal = f"https://wa.me/{WA}"
     c = d["chat"]
     msgs, t = "", 0.6
@@ -490,10 +491,15 @@ def page(k):
     feats = "".join(f"<span>{e(x)}</span>" for x in u["feats"])
     chans = "".join(f"<span>{e(x)}</span>" for x in u["channels"])
     bul = "".join(f"<span>{e(x)}</span>" for x in u["bullets"])
-    ld = json.dumps({"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Botumi",
-                     "description": d["desc"], "areaServed": ["Batumi", "Adjara", "Georgia"],
-                     "address": {"@type": "PostalAddress", "addressLocality": "Batumi", "addressCountry": "GE"}},
-                    ensure_ascii=False)
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "ProfessionalService", "@id": SITE + "#org", "name": "Botumi", "url": absu[k], "description": d["desc"],
+         "logo": SITE + "icon-512.png", "image": SITE + "og.jpg", "telephone": "+" + WA, "priceRange": "450–1800 GEL",
+         "areaServed": ["Batumi", "Adjara", "Georgia"], "availableLanguage": ["ka", "ru", "en"],
+         "address": {"@type": "PostalAddress", "addressLocality": "Batumi", "addressRegion": "Adjara", "addressCountry": "GE"},
+         "sameAs": ["https://t.me/" + TG, "https://wa.me/" + WA]},
+        {"@type": "WebSite", "name": "Botumi", "url": SITE, "inLanguage": d["lang"]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]}]},
+        ensure_ascii=False)
     h1 = e(d['h1']).replace('24/7', '<em>24/7</em>')
     js_form = ("document.getElementById('cf').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,L=" + json.dumps(list(u["f_l"]), ensure_ascii=False)
                + ",t=" + json.dumps(u["f_intro"], ensure_ascii=False)
@@ -510,7 +516,8 @@ def page(k):
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff">
 {alt}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='10' fill='%233d5afe'/%3E%3Cpath d='M9 12h16v9H15l-4 4v-4H9z' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="{up}favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="{up}icon-192.png"><link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
+<meta property="og:url" content="{absu[k]}"><meta property="og:site_name" content="Botumi"><meta property="og:locale" content="{OGL[k]}"><meta property="og:image" content="{SITE}og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -543,9 +550,9 @@ def page(k):
 <section id="how" class="w s"><h2 class="ctr" style="margin-bottom:44px">{e(u['how_h'][0])} <em>{e(u['how_h'][1])}</em></h2><div class="steps">{steps}</div></section>
 <section id="prices" class="pale" style="margin-top:96px"><div class="w"><h2 class="ctr">{e(u['prices_h'][0])} <em>{e(u['prices_h'][1])}</em></h2><p class="sub ctr">{e(d['prices_p'])}</p><div class="pkw"><div class="pk">{packs}</div><div class="bot bw"><img src="{up}img/wave-body.webp" alt="" width="560" height="560" loading="lazy"><div class="hd2"><img src="{up}img/wave-head.webp" alt="" loading="lazy"><i class="lid l"></i><i class="lid r"></i></div><img class="arm" src="{up}img/wave-arm.webp" alt="" loading="lazy"><i class="glow g1"></i><i class="glow g2"></i></div></div>
 <div class="note"><div><b>{e(d['support'][0])}</b> {e(d['support'][1])}</div><div>{e(d['ainote'])}</div></div></div></section>
-<section id="faq" class="w s"><div class="faqw"><div><h2>{e(u['faq_h'][0])}<br>{e(u['faq_h'][1])}</h2><div class="faqimg"><img src="{up}{IMG_R3}" alt="" width="520" height="520" loading="lazy"></div></div><div>{faq}</div></div></section>
+<section id="faq" class="w s"><div class="faqw"><div><h2>{e(u['faq_h'][0])} <br>{e(u['faq_h'][1])}</h2><div class="faqimg"><img src="{up}{IMG_R3}" alt="" width="520" height="520" loading="lazy"></div></div><div>{faq}</div></div></section>
 <section id="contact" class="w s"><div class="cform">
-<div class="t"><h2><em>{e(u['form_h'][0])}</em><br>{e(u['form_h'][1])}</h2><p>{e(u['form_p'])}</p><div class="bul">{bul}</div></div>
+<div class="t"><h2><em>{e(u['form_h'][0])}</em> <br>{e(u['form_h'][1])}</h2><p>{e(u['form_p'])}</p><div class="bul">{bul}</div></div>
 <div class="bot b4 cimg"><div class="rol"><img src="{up}img/wheels-body.webp" alt="" width="600" height="600" loading="lazy"><div class="hd4"><img src="{up}img/wheels-head.webp" alt="" loading="lazy"><i class="lid4 l"></i><i class="lid4 r"></i></div><i class="glow g3"></i></div><div class="ph4"><img src="{up}img/wheels-phone.webp" alt="" loading="lazy"><b class="bub b1"></b><b class="bub b2"></b><b class="bub b3"></b></div></div>
 <form id="cf"><label for="fn">{e(u['f_name'])} *</label><input id="fn" name="n" required placeholder="{e(u['f_name_ph'])}" autocomplete="name">
 <label for="fb">{e(u['f_biz'])} *</label><input id="fb" name="b" required placeholder="{e(u['f_biz_ph'])}">

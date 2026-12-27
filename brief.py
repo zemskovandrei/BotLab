@@ -163,6 +163,7 @@ def brief_page(k, T, ROBOT, WA, TG, up, e):
     b = dict(BRIEF[k])
     d = T[k]
     data = dict(b, packs=[[n, pr, tm, items[:4]] for n, pr, tm, items in d["packs"]], wa=WA, tg_user=TG)
+    canon = "https://botumi.arrive.com.ge/" + ("" if k == "ka" else k + "/") + "brief/"
     tags = "".join(f"<span>{e(x)}</span>" for x in b["tags"])
     js = BJS.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     return f"""<!DOCTYPE html>
@@ -173,7 +174,7 @@ def brief_page(k, T, ROBOT, WA, TG, up, e):
 <title>{e(b['title'])}</title>
 <meta name="description" content="{e(b['lede'])}">
 <meta name="theme-color" content="#0f1324">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='10' fill='%233d5afe'/%3E%3Cpath d='M9 12h16v9H15l-4 4v-4H9z' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="{canon}"><meta property="og:image" content="https://botumi.arrive.com.ge/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;600;700&family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{BCSS}</style>

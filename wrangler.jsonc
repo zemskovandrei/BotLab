@@ -1,6 +1,7 @@
-// Настройки Cloudflare: сайт лежит в папке site/ и раздаётся как статический.
+// Настройки Cloudflare: сайт лежит в папке site/. worker.js переадресует старые адреса на botumi.arrive.com.ge.
 {
   "name": "botlab",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "routes": [
@@ -8,6 +9,9 @@
     { "pattern": "botlab.arrive.com.ge", "custom_domain": true }
   ],
   "assets": {
-    "directory": "./site"
+    "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "404-page"
   }
 }
